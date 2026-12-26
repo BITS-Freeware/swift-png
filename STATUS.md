@@ -1,9 +1,9 @@
 # Status
 
-- **Current milestone:** M1 (Chunks and the stream)
-- **Last done:** M0 — the package builds with the swift-deflate 0.2.1 dependency, check.sh passes locally and on CI (green on ubuntu-latest and macos-latest, run d9a16c2), the PngSuite is vendored with SOURCE.md, make-fixtures.py and its committed output are in, and the harness prints the pass counts and checks expected-failures.txt against reality.
+- **Current milestone:** M2 (Decoding)
+- **Last done:** M1 — the chunk reader (signature, framing, CRC-32), the chunk-naming rules, the IHDR and PLTE checks, and the chunk-ordering rules are in; nine unit tests cover them; the conformance harness runs the reader on every PngSuite file (162 structurally valid, all 14 `x*` corrupt files fail). CI green on both platforms (run 50088b4).
 - **Blocked on:** nothing.
-- **Next step:** M1 — the signature, the chunk reader (length, type, data, CRC-32), the chunk-naming rules, the ordering rules, and the critical chunks IHDR, PLTE, IDAT, IEND, with every check the specification gives for IHDR and PLTE.
+- **Next step:** M2 — zlib through swift-deflate, the five filter types, every color type and bit depth (1, 2, 4, 8, 16), Adam7 interlacing, `tRNS`, and expansion to RGBA, streaming the rows so no more than the decompressed image plus one row of scratch is held.
 
 ## Starting pass counts (2026-12-26)
 
