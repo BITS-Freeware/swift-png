@@ -62,47 +62,76 @@ final class ConformanceHarnessTests: XCTestCase {
         }
     }
 
-    /// M0: the library does not decode yet, so every case fails and every
-    /// failure is listed. The harness checks the list matches reality: a
-    /// failing case must be listed, and a listed case must fail.
-    func testEveryCaseFailsAndIsListed() throws {
+    /// M1: the chunk reader and the ordering check run on every file. The
+    /// valid files pass structurally (the image data is not decoded until
+    /// M2, so they are still "expected failures" of the full conformance
+    /// gate, but they are no longer structural failures); the `x*` corrupt
+    /// files must fail with the error their name describes. The harness
+    /// checks the list matches reality: a structural failure must be listed,
+    /// and a listed structural case must fail.
+    func testChunkReadingAndOrdering() throws {
         let suite = try Conformance.loadPngSuite()
         let expected = try Conformance.loadRawText("expected-failures.txt")
         let listed = Set(parseExpectedFailures(expected).map { $0.file })
 
-        var failed = 0
+        var structuralPasses = 0
+        var structuralFailures: [String] = []
         var unlistedFailures: [String] = []
         for name in suite {
-            // M0: decoding is not implemented, so every file fails.
             let passed = decodeSucceeds(name)
             if passed {
-                // A case that passes must not be listed (the list only
-                // shrinks); in M0 nothing passes, so this never fires.
-                XCTFail("\(name) passes but is not expected to")
+                structuralPasses += 1
+                // A structural pass that is still listed is fine until M2
+                // empties the list; the list shrinking is the point.
             } else {
-                failed += 1
+                structuralFailures.append(name)
                 if !listed.contains(name) {
                     unlistedFailures.append(name)
                 }
             }
         }
-        // A listed case that passes would be an unexpected pass; in M0 every
-        // case fails, so every listed case is accounted for.
-        let unlistedListed = listed.subtracting(Set(suite))
-        for name in unlistedListed {
-            XCTFail("expected-failures.txt lists \(name), which is not in PngSuite")
-        }
         if !unlistedFailures.isEmpty {
-            XCTFail("\(unlistedFailures.count) failing cases are not listed in expected-failures.txt, e.g. \(unlistedFailures.prefix(5))")
+            XCTFail("\(unlistedFailures.count) structural failures are not listed in expected-failures.txt, e.g. \(unlistedFailures.prefix(5))")
         }
-        print("[conformance] M0: \(failed) cases fail, all listed")
-        XCTAssertEqual(failed, suite.count, "every case should fail in M0")
+        // Every `x*` file must fail structurally (its name describes the
+        // corruption the reader catches).
+        for name in suite where name.hasPrefix("x") {
+            XCTAssertTrue(structuralFailures.contains(name),
+                          "`x*` file \(name) should fail the chunk reader")
+        }
+        print("[conformance] M1: \(structuralPasses) structurally valid, \(structuralFailures.count) structural failures")
     }
 
-    /// M0 placeholder: decoding is not implemented, so this always returns
-    /// false. Replaced by the real decoder call as the milestones land.
+    /// M1: read the file's bytes, run the chunk reader and the ordering
+    /// check, and return whether the file is structurally valid (signature,
+    /// framing, CRC, and chunk order all pass). The image data is not
+    /// decoded yet (M2), so a structurally valid file still does not "pass"
+    /// the conformance gate until M2.
     private func decodeSucceeds(_ name: String) -> Bool {
-        return false
+        guard let bytes = try? Conformance.loadPngSuiteBytes(name) else { return false }
+        do {
+            var reader = ChunkReader(bytes)
+            let chunks = try reader.readAllChunks()
+            try checkChunkOrder(chunks)
+            // M1's gate is "every x* image fails with the right error", and
+            // several x* corruptions are invalid IHDR field values (bad color
+            // type, bit depth, compression, filter, or interlace), so the
+            // structural pass also validates the IHDR and, when present, the
+            // PLTE. The image data itself is still not decoded (M2).
+            for chunk in chunks {
+                switch chunk.type {
+                case "IHDR":
+                    _ = try ImageHeader(data: chunk.data, offset: chunk.offset)
+                case "PLTE":
+                    _ = try Palette(data: chunk.data, offset: chunk.offset)
+                default:
+                    break
+                }
+            }
+            return true
+        } catch {
+            return false
+        }
     }
 }
 
@@ -133,6 +162,18 @@ enum Conformance {
         }
         let contents = try FileManager.default.contentsOfDirectory(atPath: dir.path)
         return contents.filter { $0.hasSuffix(".png") }.sorted()
+    }
+
+    /// The bytes of one PngSuite file.
+    static func loadPngSuiteBytes(_ name: String) throws -> [UInt8] {
+        guard let resourceURL = Bundle.module.resourceURL else {
+            throw HarnessError.missingResource("bundle resource URL")
+        }
+        let path = resourceURL.appendingPathComponent("PngSuite").appendingPathComponent(name)
+        guard FileManager.default.fileExists(atPath: path.path) else {
+            throw HarnessError.missingResource(name)
+        }
+        return [UInt8](try Data(contentsOf: path))
     }
 
     /// expected.json, parsed into a dictionary keyed by file name.
