@@ -1,9 +1,9 @@
 # Status
 
-- **Current milestone:** M0 (Skeleton, data, and CI) — done locally: the package builds with the swift-deflate 0.2.1 dependency, check.sh passes, the PngSuite is vendored with SOURCE.md, make-fixtures.py and its committed output are in, and the harness prints the pass counts. CI is the remaining gate.
-- **Last done:** M0 skeleton — Package.swift with the `PNG` product and the pinned swift-deflate dependency; Sources/PNG, Tests/PNGTests, Tests/Conformance; scripts/check.sh and scripts/run-bounded.py; .github/workflows/ci.yml (actions pinned to SHAs, `contents: read`, ubuntu + macos); docs/SPEC.md (W3C PNG 3rd Ed, 24 June 2025) and docs/decisions/0001-deflate.md; the PngSuite (2017jul19, 176 PNG files) vendored under Tests/Conformance/PngSuite with SOURCE.md; scripts/make-fixtures.py (pypng 0.20220715.0) and its committed Tests/Conformance/expected.json; the conformance harness that prints the pass counts and checks expected-failures.txt against reality.
+- **Current milestone:** M1 (Chunks and the stream)
+- **Last done:** M0 — the package builds with the swift-deflate 0.2.1 dependency, check.sh passes locally and on CI (green on ubuntu-latest and macos-latest, run d9a16c2), the PngSuite is vendored with SOURCE.md, make-fixtures.py and its committed output are in, and the harness prints the pass counts and checks expected-failures.txt against reality.
 - **Blocked on:** nothing.
-- **Next step:** push, watch CI go green on both platforms, then start M1 (chunks and the stream).
+- **Next step:** M1 — the signature, the chunk reader (length, type, data, CRC-32), the chunk-naming rules, the ordering rules, and the critical chunks IHDR, PLTE, IDAT, IEND, with every check the specification gives for IHDR and PLTE.
 
 ## Starting pass counts (2026-12-26)
 
