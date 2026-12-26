@@ -1,0 +1,53 @@
+# Roadmap
+
+Goal: `swift-png` 0.1.0 is a Swift library (5.10+, macOS 13+, iOS 16+, and Linux) that decodes and encodes PNG and APNG images exactly as the W3C Portable Network Graphics (PNG) Specification (Third Edition) defines them, with identical results on every platform.
+
+Fixed choices:
+- Swift Package Manager only, with one library product, `PNG`, and an MIT license.
+- One dependency: BITS-Freeware/swift-deflate (`https://github.com/BITS-Freeware/swift-deflate`, product `Deflate`), pinned `exact: "0.2.1"`, for zlib streams. Record the choice in `docs/decisions/0001-deflate.md`. Nothing else outside the Swift standard library and Foundation: no ImageIO, CoreGraphics, UIKit, AppKit, libpng, or zlib, since they differ per platform or aren't on Linux.
+- The specification is the W3C Recommendation of 24 June 2025 (https://www.w3.org/TR/png-3/). Name it with its date in `docs/SPEC.md`, and cite it by section number in comments and test names. W3C documents are under the W3C Document License: write the rules in your own words, never copy its text.
+- The library decodes to and encodes from plain pixel buffers it defines (width, height, color type, bit depth, and rows of bytes), with a helper that expands any image to 8-bit or 16-bit RGBA. It applies no color management: `gAMA`, `cHRM`, `sRGB`, `iCCP`, `cICP`, `mDCv`, and `cLLi` are parsed and returned, and written back unchanged.
+- `scripts/check.sh` runs exactly what CI runs (`ubuntu-latest` and `macos-latest`, free on public repositories). It runs `swift test` through `scripts/run-bounded.py`.
+- Malformed input is an error with the byte offset and the rule it breaks, never a crash or a hang. Configurable limits on width, height, total pixels, decompressed bytes, chunk count, and ancillary chunk size, each with a test.
+
+Oracles:
+- **PngSuite** by Willem van Schaik (http://www.schaik.com/pngsuite/), whose license allows use, copying, and redistribution for any purpose. Vendor it under `Tests/Conformance/PngSuite/` with `SOURCE.md` naming the version, the URL, and the license. Every valid image must decode, and every `x*` (corrupt) image must fail with the error its name describes.
+- **Expected pixels.** `scripts/make-fixtures.py` decodes every PngSuite image with pypng (pure Python, MIT) at a pinned version and writes `Tests/Conformance/expected.json`: for each file, width, height, color type, bit depth, interlace, the parsed ancillary chunks, and the SHA-256 of its pixels expanded to 16-bit RGBA. The fixtures are committed. The script runs locally only (CI doesn't install packages); CI checks the committed fixtures. Record the pypng version in `SOURCE.md`.
+- **APNG.** Find an APNG test set under a permissive license and vendor it with its source, or, if there is none, build the cases with a committed script and record that in a decision. Cover every `dispose_op` and `blend_op`, a default image that isn't part of the animation, sequence-number errors, and frame regions outside the canvas.
+- **The specification.** Each filter type, each step of Adam7, each chunk's ordering rule, and each critical-chunk check is a test with its section in the test name.
+- **Round trips.** For every color type and bit depth, with and without Adam7: encode, decode, and compare pixels; and encode every PngSuite image's pixels, then decode the result with pypng in `make-fixtures.py` and record that it matches.
+- **Fuzzing.** 100,000 mutated PngSuite files (seeded bit flips, truncations, chunk swaps, and bad lengths and CRCs) never crash or hang; record the run in `docs/FUZZ.md`.
+
+Cases expected to fail for now are listed in `Tests/Conformance/expected-failures.txt`, one file and reason per line, and are never skipped silently. The harness fails on any failing case the list doesn't name, and on any listed case that passes, so the list only ever shrinks.
+
+## M0: Skeleton, data, and CI
+Package `PNG` with the swift-deflate dependency, `scripts/check.sh`, `.github/workflows/ci.yml` (actions pinned to SHAs, `contents: read`), the vendored PngSuite with `SOURCE.md`, `make-fixtures.py` and its committed output, and a harness that prints the pass count. Every image fails at first, so list them all in `expected-failures.txt`.
+Done when: `scripts/check.sh` passes locally and on CI, and `STATUS.md` records the starting pass counts.
+
+## M1: Chunks and the stream
+The signature, the chunk reader (length, type, data, CRC-32), the chunk-naming rules (the case bits), ordering rules, and the critical chunks `IHDR`, `PLTE`, `IDAT` (split across any number of chunks), and `IEND`. Every check the specification gives for `IHDR` and `PLTE`.
+Done when: every `x*` PngSuite image fails with the right error, and unit tests cover each ordering rule.
+
+## M2: Decoding
+zlib through swift-deflate, the five filter types, every color type and bit depth (1, 2, 4, 8, and 16), Adam7 interlacing, `tRNS`, and expansion to RGBA. Stream the rows: never hold more than the decompressed image plus one row of scratch.
+Done when: every valid PngSuite image's pixels match `expected.json`, and `expected-failures.txt` lists only ancillary-chunk cases.
+
+## M3: Ancillary chunks
+Parse, return, and keep every ancillary chunk the specification defines: `bKGD`, `cHRM`, `cICP`, `eXIf`, `gAMA`, `hIST`, `iCCP`, `iTXt`, `mDCv`, `cLLi`, `pHYs`, `sBIT`, `sPLT`, `sRGB`, `tEXt`, `tIME`, and `zTXt`, with each ordering and uniqueness rule. Unknown ancillary chunks are kept as raw bytes, and unknown critical chunks are an error.
+Done when: every PngSuite case passes, `expected-failures.txt` is empty, and each chunk has a test.
+
+## M4: Encoding
+Encode every color type and bit depth, with or without Adam7, with filter choice per row (none, fixed, or the minimum-sum-of-absolute-differences heuristic) and the zlib level passed to swift-deflate. Write chunks in the specification's order, split `IDAT` at a chosen size, and write every ancillary chunk back unchanged. Output is deterministic: the same input and options always give the same bytes.
+Done when: the round trips pass for every color type, bit depth, and interlace choice, every PngSuite image re-encodes to a file pypng decodes to the same pixels, and a test shows the heuristic's files are no larger than filter-none's on the PngSuite photos.
+
+## M5: APNG
+Decode and encode `acTL`, `fcTL`, and `fdAT`: frames composited onto the canvas by `dispose_op` and `blend_op` (with straight alpha), returned either as raw frames or as fully composited canvases, and every sequence-number and region check.
+Done when: every APNG case passes and the APNG round trip holds.
+
+## M6: Limits, fuzzing, and performance
+Each limit has a test that a hostile file (a 2^31 × 2^31 header, a zlib bomb, a million tiny chunks, a huge `iTXt`) fails within it. Run and record the 100,000-file fuzz. A benchmark decodes and encodes a 4096 × 4096 RGBA image and the whole PngSuite, records release-mode throughput in `docs/PERF.md`, and runs in quick mode in `scripts/check.sh`.
+Done when: the fuzz run is recorded with zero crashes and hangs, every limit test passes, and decode time grows no more than 2.2 times when the image's pixel count doubles.
+
+## M7: Documentation and 0.1.0
+README API guide with examples verified against the real API by a test, `CHANGELOG.md`, and tag `v0.1.0`.
+Done when: the tag is pushed on a commit whose CI is green on both platforms, and `expected-failures.txt` is still empty. Then list "Move to BITS-Freeware" under Needs the Maintainer.
