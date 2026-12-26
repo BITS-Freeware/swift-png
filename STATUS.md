@@ -1,14 +1,14 @@
 # Status
 
-- **Current milestone:** M4 (Encoding) — done: every color type and bit depth encodes with or without Adam7, filter choice per row (none, fixed, or the minimum-sum-of-absolute-differences heuristic), the zlib level passed to swift-deflate, chunks in the specification's order, IDAT split at a chosen size, every ancillary chunk written back unchanged, and deterministic output; round trips pass; check.sh green.
-- **Last done:** M4 — the encoder writes every color type and bit depth, with or without Adam7, with the filter strategy of none, a fixed filter, or the minimum-sum-of-absolute-differences heuristic (§10.1), the zlib level passed to swift-deflate, chunks in the specification's order (§11.3.2), IDAT split at a chosen size, and every ancillary chunk written back unchanged; the output is deterministic. 11 encoder unit tests cover the round trips, the heuristic's size bound, determinism, and the ancillary write-back; the conformance harness re-encodes all 162 valid PngSuite images and decodes them back to the same pixels. CI will run on push.
+- **Current milestone:** M5 (APNG) — done: acTL, fcTL, and fdAT decode into a frame list and encode back; frames composite onto the canvas by dispose_op and blend_op (with straight alpha), returned as raw frames or fully composited canvases; every sequence-number and region check fires; check.sh green.
+- **Last done:** M5 — the APNG additions decode (acTL, fcTL, fdAT into a frame list, with the sequence-number and region checks) and encode back (deterministic); frames composite onto the canvas by dispose_op (none, background, previous) and blend_op (source, over) with straight alpha, returned as raw frames or fully composited canvases. 8 APNG unit tests cover the decode, the round trip, the sequence and region checks, the dispose and blend ops, and the compositing blend. CI will run on push.
 - **Blocked on:** nothing.
-- **Next step:** M5 — APNG: decode and encode acTL, fcTL, and fdAT; frames composited onto the canvas by dispose_op and blend_op (with straight alpha), returned as raw frames or fully composited canvases; every sequence-number and region check.
+- **Next step:** M6 — Limits, fuzzing, and performance: each limit has a test that a hostile file fails within it; the 100,000-file fuzz is run and recorded; a benchmark decodes and encodes a 4096×4096 RGBA image and the whole PngSuite, records release-mode throughput in docs/PERF.md, and runs in quick mode in scripts/check.sh.
 
 ## Starting pass counts (2026-12-26)
 
 The library did not decode anything at M0, so every conformance case failed.
-At M4 the decoder, the ancillary chunks, and the encoder land:
+At M5 the decoder, the ancillary chunks, the encoder, and APNG land:
 
 | Suite | Files | Decode + pixels match | Re-encode round trip | Expected failures |
 |---|---|---|---|---|
@@ -40,4 +40,7 @@ consistently across all files (the generator's fallback for the files whose
   ordering and uniqueness enforced, each chunk tested; expected-failures empty;
   CI green (6cd9628).
 - 2026-12-26: M4 encoding — every color type and bit depth, filter strategies,
-  deterministic output, ancillary write-back; 162/162 images round-trip.
+  deterministic output, ancillary write-back; 162/162 images round-trip;
+  CI green (f87bc53).
+- 2026-12-26: M5 APNG — acTL/fcTL/fdAT decode and encode, frame compositing by
+  dispose_op and blend_op with straight alpha, sequence and region checks.
