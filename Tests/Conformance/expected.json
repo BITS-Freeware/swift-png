@@ -1,0 +1,2983 @@
+{
+  "fixtures": {
+    "PngSuite.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 2,
+      "file": "PngSuite.png",
+      "height": 256,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "88411b874da4084cb00ac08a15ec8ce8fe3f96967a592b97419ae1f4bd23e7d5",
+      "width": 256
+    },
+    "basi0g01.png": {
+      "bit_depth": 1,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "basi0g01.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "8793a4d610b687a70a6f0d57b353627329934773b5c4ce3cbfb2ee2fece3aceb",
+      "width": 32
+    },
+    "basi0g02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "basi0g02.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "2796ea632b2875ef95adc631cb62b8624066dfa6401bb5497fbe9bbac260bbcd",
+      "width": 32
+    },
+    "basi0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "basi0g04.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "49c55c764b430dfe150689118e097629e405cc1d50b821d06cba1ecbc1a0451c",
+      "width": 32
+    },
+    "basi0g08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "basi0g08.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "0e28a66bad84883f242e337e2da1783a5ef9cc890b313ac21811e32657b9919e",
+      "width": 32
+    },
+    "basi0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "basi0g16.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "204723751f9decf328fb2cf1e072d7067f661fc4dc84b47c5a367fe8e4095151",
+      "width": 32
+    },
+    "basi2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "basi2c08.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "64d48c6412669f62c8879ff8d34551bbfe994e8b3a758403003bec521d1188ee",
+      "width": 32
+    },
+    "basi2c16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "basi2c16.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    },
+    "basi3p01.png": {
+      "bit_depth": 1,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 3,
+      "file": "basi3p01.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "5cf19075659d691e16c630da6ad483daca1f83e918da53436ca29ee22c6c0231",
+      "width": 32
+    },
+    "basi3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "010101",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "basi3p02.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "9aebb4cea3e0907b545adaa822c6f966070341acd7576882eca24c9d6337edf5",
+      "width": 32
+    },
+    "basi3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "basi3p04.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "d4de5dba766c7e764951a618ca1676a571677c79c28ac77e036bfdca80921b4b",
+      "width": 32
+    },
+    "basi3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 3,
+      "file": "basi3p08.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "1d127622475266a420e8f89f93027009e3c617efce016b669e81a8fbb0cf0e9c",
+      "width": 32
+    },
+    "basi4a08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 4,
+      "file": "basi4a08.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "c772b840f994729d236ce97327a91b12f37950415814c61a54e988a4044d95b0",
+      "width": 32
+    },
+    "basi4a16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 4,
+      "file": "basi4a16.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "a38100b296d7f71c4c529332ec3beb2a44d625c289a60f7109960ccd3e44e934",
+      "width": 32
+    },
+    "basi6a08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 6,
+      "file": "basi6a08.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "38d6dd527edb6907c32f6a70ae17033a6f695a709d7ce44617f94c90b483c0c2",
+      "width": 32
+    },
+    "basi6a16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 6,
+      "file": "basi6a16.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "aaf2de16896b0dbd484c2ac8c38560685e9f8883ac48d4e1a72fb2f23857e659",
+      "width": 32
+    },
+    "basn0g01.png": {
+      "bit_depth": 1,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "basn0g01.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "8793a4d610b687a70a6f0d57b353627329934773b5c4ce3cbfb2ee2fece3aceb",
+      "width": 32
+    },
+    "basn0g02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "basn0g02.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "2796ea632b2875ef95adc631cb62b8624066dfa6401bb5497fbe9bbac260bbcd",
+      "width": 32
+    },
+    "basn0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "basn0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "49c55c764b430dfe150689118e097629e405cc1d50b821d06cba1ecbc1a0451c",
+      "width": 32
+    },
+    "basn0g08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "basn0g08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "0e28a66bad84883f242e337e2da1783a5ef9cc890b313ac21811e32657b9919e",
+      "width": 32
+    },
+    "basn0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "basn0g16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "204723751f9decf328fb2cf1e072d7067f661fc4dc84b47c5a367fe8e4095151",
+      "width": 32
+    },
+    "basn2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "basn2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "64d48c6412669f62c8879ff8d34551bbfe994e8b3a758403003bec521d1188ee",
+      "width": 32
+    },
+    "basn2c16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "basn2c16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    },
+    "basn3p01.png": {
+      "bit_depth": 1,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 3,
+      "file": "basn3p01.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "5cf19075659d691e16c630da6ad483daca1f83e918da53436ca29ee22c6c0231",
+      "width": 32
+    },
+    "basn3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "010101",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "basn3p02.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "9aebb4cea3e0907b545adaa822c6f966070341acd7576882eca24c9d6337edf5",
+      "width": 32
+    },
+    "basn3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "basn3p04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "d4de5dba766c7e764951a618ca1676a571677c79c28ac77e036bfdca80921b4b",
+      "width": 32
+    },
+    "basn3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 3,
+      "file": "basn3p08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1d127622475266a420e8f89f93027009e3c617efce016b669e81a8fbb0cf0e9c",
+      "width": 32
+    },
+    "basn4a08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 4,
+      "file": "basn4a08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "c772b840f994729d236ce97327a91b12f37950415814c61a54e988a4044d95b0",
+      "width": 32
+    },
+    "basn4a16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 4,
+      "file": "basn4a16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "a38100b296d7f71c4c529332ec3beb2a44d625c289a60f7109960ccd3e44e934",
+      "width": 32
+    },
+    "basn6a08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 6,
+      "file": "basn6a08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "38d6dd527edb6907c32f6a70ae17033a6f695a709d7ce44617f94c90b483c0c2",
+      "width": 32
+    },
+    "basn6a16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 6,
+      "file": "basn6a16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "aaf2de16896b0dbd484c2ac8c38560685e9f8883ac48d4e1a72fb2f23857e659",
+      "width": 32
+    },
+    "bgai4a08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 4,
+      "file": "bgai4a08.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "c772b840f994729d236ce97327a91b12f37950415814c61a54e988a4044d95b0",
+      "width": 32
+    },
+    "bgai4a16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 4,
+      "file": "bgai4a16.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "a38100b296d7f71c4c529332ec3beb2a44d625c289a60f7109960ccd3e44e934",
+      "width": 32
+    },
+    "bgan6a08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 6,
+      "file": "bgan6a08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "38d6dd527edb6907c32f6a70ae17033a6f695a709d7ce44617f94c90b483c0c2",
+      "width": 32
+    },
+    "bgan6a16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 6,
+      "file": "bgan6a16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "aaf2de16896b0dbd484c2ac8c38560685e9f8883ac48d4e1a72fb2f23857e659",
+      "width": 32
+    },
+    "bgbn4a08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "0000",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 4,
+      "file": "bgbn4a08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "c772b840f994729d236ce97327a91b12f37950415814c61a54e988a4044d95b0",
+      "width": 32
+    },
+    "bggn4a16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "ab84",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 4,
+      "file": "bggn4a16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "a38100b296d7f71c4c529332ec3beb2a44d625c289a60f7109960ccd3e44e934",
+      "width": 32
+    },
+    "bgwn6a08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "00ff00ff00ff",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 6,
+      "file": "bgwn6a08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "38d6dd527edb6907c32f6a70ae17033a6f695a709d7ce44617f94c90b483c0c2",
+      "width": 32
+    },
+    "bgyn6a16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "ffffffff0000",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 6,
+      "file": "bgyn6a16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "aaf2de16896b0dbd484c2ac8c38560685e9f8883ac48d4e1a72fb2f23857e659",
+      "width": 32
+    },
+    "ccwn2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "00007a26000080840000fa00000080e8000075300000ea6000003a9800001770",
+          "type": "cHRM"
+        }
+      ],
+      "color_type": 2,
+      "file": "ccwn2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "f8c7c216a26a45b903a1046d8d9c1de0b4e09bd4ee9d72d6ba3722606d85388e",
+      "width": 32
+    },
+    "ccwn3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "00007a26000080840000fa00000080e8000075300000ea6000003a9800001770",
+          "type": "cHRM"
+        }
+      ],
+      "color_type": 3,
+      "file": "ccwn3p08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "67d1543d29963c5bbc20cf2bd97b8e836c0a030aaa5148580cb73eaceb88b31a",
+      "width": 32
+    },
+    "cdfn2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        },
+        {
+          "data": "000000010000000400",
+          "type": "pHYs"
+        }
+      ],
+      "color_type": 2,
+      "file": "cdfn2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1ed20cb1b87f713ba7ff6491d87da68e5d51e5a72d789c0351352b1df40ef680",
+      "width": 8
+    },
+    "cdhn2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        },
+        {
+          "data": "000000040000000100",
+          "type": "pHYs"
+        }
+      ],
+      "color_type": 2,
+      "file": "cdhn2c08.png",
+      "height": 8,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "eb73834b56eabfa9c4f2e7f6afe5f9576619f5c38d08fa27a3dedbcda930acca",
+      "width": 32
+    },
+    "cdsn2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        },
+        {
+          "data": "000000010000000100",
+          "type": "pHYs"
+        }
+      ],
+      "color_type": 2,
+      "file": "cdsn2c08.png",
+      "height": 8,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "3307c5d0651b6227aedd9be8372aa5e71ac752aa146783b88a0e0788347ea6b0",
+      "width": 8
+    },
+    "cdun2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        },
+        {
+          "data": "000003e8000003e801",
+          "type": "pHYs"
+        }
+      ],
+      "color_type": 2,
+      "file": "cdun2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1e553116ca84f7edd9f36395773bca5dd5e60fcc70baa2b0ba0e779cba05a74f",
+      "width": 32
+    },
+    "ch1n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        },
+        {
+          "data": "004000700030006000600020002000500010008000400010003000500070",
+          "type": "hIST"
+        }
+      ],
+      "color_type": 3,
+      "file": "ch1n3p04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "d4de5dba766c7e764951a618ca1676a571677c79c28ac77e036bfdca80921b4b",
+      "width": 32
+    },
+    "ch2n3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "0004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004",
+          "type": "hIST"
+        }
+      ],
+      "color_type": 3,
+      "file": "ch2n3p08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1d127622475266a420e8f89f93027009e3c617efce016b669e81a8fbb0cf0e9c",
+      "width": 32
+    },
+    "cm0n0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "07d001010c2238",
+          "type": "tIME"
+        }
+      ],
+      "color_type": 0,
+      "file": "cm0n0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "338b4f4db1fa083c7d55e4455ca96381384f1417a1b13bf41c8171fe2653a57c",
+      "width": 32
+    },
+    "cm7n0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "07b20101000000",
+          "type": "tIME"
+        }
+      ],
+      "color_type": 0,
+      "file": "cm7n0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "338b4f4db1fa083c7d55e4455ca96381384f1417a1b13bf41c8171fe2653a57c",
+      "width": 32
+    },
+    "cm9n0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "07cf0c1f173b3b",
+          "type": "tIME"
+        }
+      ],
+      "color_type": 0,
+      "file": "cm9n0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "338b4f4db1fa083c7d55e4455ca96381384f1417a1b13bf41c8171fe2653a57c",
+      "width": 32
+    },
+    "cs3n2c16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "0d0d0d",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 2,
+      "file": "cs3n2c16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "f54827f2107a35d181187938d289ea135e758d79349dda1c1b7ffdbc224b6cb6",
+      "width": 32
+    },
+    "cs3n3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "030303",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "cs3n3p08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "0e83fee066c08616f2c527dd501efa45ead9bd4e8d4eb73ec70727d42e010584",
+      "width": 32
+    },
+    "cs5n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "050505",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 2,
+      "file": "cs5n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "474a20e4eece4bba491080bd1ce775caed4eb409a1938a5234d634bd6678b4cf",
+      "width": 32
+    },
+    "cs5n3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "050505",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "cs5n3p08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "474a20e4eece4bba491080bd1ce775caed4eb409a1938a5234d634bd6678b4cf",
+      "width": 32
+    },
+    "cs8n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "cs8n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "f54827f2107a35d181187938d289ea135e758d79349dda1c1b7ffdbc224b6cb6",
+      "width": 32
+    },
+    "cs8n3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 3,
+      "file": "cs8n3p08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "f54827f2107a35d181187938d289ea135e758d79349dda1c1b7ffdbc224b6cb6",
+      "width": 32
+    },
+    "ct0n0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "ct0n0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "338b4f4db1fa083c7d55e4455ca96381384f1417a1b13bf41c8171fe2653a57c",
+      "width": 32
+    },
+    "ct1n0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "5469746c6500506e675375697465",
+          "type": "tEXt"
+        },
+        {
+          "data": "417574686f720057696c6c656d20412e4a2e2076616e2053636861696b0a2877696c6c656d4073636861696b2e636f6d29",
+          "type": "tEXt"
+        },
+        {
+          "data": "436f7079726967687400436f707972696768742057696c6c656d2076616e2053636861696b2c2053696e6761706f726520313939352d3936",
+          "type": "tEXt"
+        },
+        {
+          "data": "4465736372697074696f6e004120636f6d70696c6174696f6e206f66206120736574206f6620696d61676573206372656174656420746f2074657374207468650a766172696f757320636f6c6f722d7479706573206f662074686520504e4720666f726d61742e20496e636c75646564206172650a626c61636b2677686974652c20636f6c6f722c2070616c65747465642c207769746820616c706861206368616e6e656c2c20776974680a7472616e73706172656e637920666f726d6174732e20416c6c206269742d64657074687320616c6c6f776564206163636f7264696e670a746f207468652073706563206172652070726573656e742e",
+          "type": "tEXt"
+        },
+        {
+          "data": "536f6674776172650043726561746564206f6e2061204e65585473746174696f6e20636f6c6f72207573696e672022706e6d746f706e67222e",
+          "type": "tEXt"
+        },
+        {
+          "data": "446973636c61696d65720046726565776172652e",
+          "type": "tEXt"
+        }
+      ],
+      "color_type": 0,
+      "file": "ct1n0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "338b4f4db1fa083c7d55e4455ca96381384f1417a1b13bf41c8171fe2653a57c",
+      "width": 32
+    },
+    "cten0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "5469746c65000000656e005469746c6500506e675375697465",
+          "type": "iTXt"
+        },
+        {
+          "data": "417574686f72000000656e00417574686f720057696c6c656d2076616e2053636861696b202877696c6c656d4073636861696b2e636f6d29",
+          "type": "iTXt"
+        },
+        {
+          "data": "436f70797269676874000000656e00436f7079726967687400436f707972696768742057696c6c656d2076616e2053636861696b2c2043616e6164612032303131",
+          "type": "iTXt"
+        },
+        {
+          "data": "4465736372697074696f6e000000656e004465736372697074696f6e004120636f6d70696c6174696f6e206f66206120736574206f6620696d61676573206372656174656420746f20746573742074686520766172696f757320636f6c6f722d7479706573206f662074686520504e4720666f726d61742e20496e636c756465642061726520626c61636b2677686974652c20636f6c6f722c2070616c65747465642c207769746820616c706861206368616e6e656c2c2077697468207472616e73706172656e637920666f726d6174732e20416c6c206269742d64657074687320616c6c6f776564206163636f7264696e6720746f207468652073706563206172652070726573656e742e",
+          "type": "iTXt"
+        },
+        {
+          "data": "536f667477617265000000656e00536f6674776172650043726561746564206f6e2061204e65585473746174696f6e20636f6c6f72207573696e672022706e6d746f706e67222e",
+          "type": "iTXt"
+        },
+        {
+          "data": "446973636c61696d6572000000656e00446973636c61696d65720046726565776172652e",
+          "type": "iTXt"
+        }
+      ],
+      "color_type": 0,
+      "file": "cten0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "e494abdfdcd4fb62bc62af38bab3785f7a7ebcde8d189cb23573944c7f7b866e",
+      "width": 32
+    },
+    "ctfn0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "5469746c650000006669004f7473696b6b6f00506e675375697465",
+          "type": "iTXt"
+        },
+        {
+          "data": "417574686f7200000066690054656b696ac3a40057696c6c656d2076616e2053636861696b202877696c6c656d4073636861696b2e636f6d29",
+          "type": "iTXt"
+        },
+        {
+          "data": "436f7079726967687400000066690054656b696ac3a46e6f696b657564657400436f707972696768742057696c6c656d2076616e2053636861696b2c204b616e6164612032303131",
+          "type": "iTXt"
+        },
+        {
+          "data": "4465736372697074696f6e0000006669004b7576617573006b6f6b6f656c6d61206a6f756b6f6e206b75766961206c756f74752074657374617461206572692076c3a472692d7479797070697369c3a420504e472d6d756f646f7373612e204d756b616e61206f6e206d7573746176616c6b6f696e656e2c2076c3a472692c2070616c65747465642c20616c7068612d6b616e6176612c2061766f696d757564656e206d756f646f7373612e204b61696b6b69206269742d737976797964657373c3a4206d756b61616e2073616c6c69747475612073706563206f6e20e2808be2808b6cc3a4736ec3a42e",
+          "type": "iTXt"
+        },
+        {
+          "data": "536f6674776172650000006669004f686a656c6d6973746f74004c756f7475204e65585473746174696f6e2076c3a47269c3a42022706e6d746f706e67222e",
+          "type": "iTXt"
+        },
+        {
+          "data": "446973636c61696d65720000006669005661737475757661706175736c617573656b650046726565776172652e",
+          "type": "iTXt"
+        }
+      ],
+      "color_type": 0,
+      "file": "ctfn0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "fb1221c450fcd070027ad4b7ee79c357926b1724e8115360f538781147cced4d",
+      "width": 32
+    },
+    "ctgn0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "5469746c65000000656c00cea4ceafcf84cebbcebfcf8200506e675375697465",
+          "type": "iTXt"
+        },
+        {
+          "data": "417574686f72000000656c00cea3cf85ceb3ceb3cf81ceb1cf86ceadceb1cf820057696c6c656d2076616e2053636861696b202877696c6c656d4073636861696b2e636f6d29",
+          "type": "iTXt"
+        },
+        {
+          "data": "436f70797269676874000000656c00cea0cebdceb5cf85cebcceb1cf84ceb9cebaceac20ceb4ceb9cebaceb1ceb9cf8ecebcceb1cf84ceb100cea0cebdceb5cf85cebcceb1cf84ceb9cebaceac20ceb4ceb9cebaceb1ceb9cf8ecebcceb1cf84ceb12053636861696b2076616e2057696c6c656d2c20ce9aceb1cebdceb1ceb4ceaccf822032303131",
+          "type": "iTXt"
+        },
+        {
+          "data": "4465736372697074696f6e000000656c00cea0ceb5cf81ceb9ceb3cf81ceb1cf86ceae00ce9cceb9ceb120cf83cf85cebbcebbcebfceb3ceae20ceb1cf80cf8c20ceadcebdceb120cf83cf8dcebdcebfcebbcebf20ceb5ceb9cebacf8ccebdcf89cebd20cf80cebfcf8520ceb4ceb7cebcceb9cebfcf85cf81ceb3ceaeceb8ceb7cebaceb1cebd20ceb3ceb9ceb120cf84ceb720ceb4cebfcebaceb9cebcceae20cf84cf89cebd20ceb4ceb9ceb1cf86cf8ccf81cf89cebd20cf87cf81cf89cebcceaccf84cf89cebd2dcf84cf8dcf80cf89cebd20cf84cebfcf8520cebccebfcf81cf86ceae20504e472e20cea0ceb5cf81ceb9cebbceb1cebcceb2ceaccebdcebfcebdcf84ceb1ceb920cebfceb920ceb1cf83cf80cf81cf8ccebcceb1cf85cf81ceb5cf822c20cf87cf81cf8ecebcceb12c2070616c65747465642c20cebcceb520ceaccebbcf86ceb120cebaceb1cebdceaccebbceb92c20cebcceb520cebccebfcf81cf86ceadcf8220cf84ceb7cf8220ceb4ceb9ceb1cf86ceaccebdceb5ceb9ceb1cf822e20ce8ccebbcebfceb920cebbceafceb3cebf2dceb2ceacceb8ceb720ceb5cf80ceb9cf84cf81ceadcf80ceb5cf84ceb1ceb920cf83cf8dcebccf86cf89cebdceb120cebcceb520cf84cebf207370656320ceb5ceafcebdceb1ceb920cf80ceb1cf81cf8ccebdcf84ceb5cf822e",
+          "type": "iTXt"
+        },
+        {
+          "data": "536f667477617265000000656c00ce9bcebfceb3ceb9cf83cebcceb9cebacf8c00ce94ceb7cebcceb9cebfcf85cf81ceb3ceaeceb8ceb7cebaceb520cf83ceb520ceadcebdceb120cf87cf81cf8ecebcceb1204e65585473746174696f6e20cf87cf81ceb7cf83ceb9cebccebfcf80cebfceb9cf8ecebdcf84ceb1cf822022706e6d746f706e67222e",
+          "type": "iTXt"
+        },
+        {
+          "data": "446973636c61696d6572000000656c00ce91cf80cebfcf80cebfceafceb7cf83ceb700ce94cf89cf81ceb5ceaccebd20cebbcebfceb3ceb9cf83cebcceb9cebacf8c2e",
+          "type": "iTXt"
+        }
+      ],
+      "color_type": 0,
+      "file": "ctgn0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "c33dd1daaf94735c1455c924622993519814cd460936ce8fb5d4bdde92d7479e",
+      "width": 32
+    },
+    "cthn0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "5469746c65000000686900e0a4b6e0a580e0a4b0e0a58de0a4b7e0a49500506e675375697465",
+          "type": "iTXt"
+        },
+        {
+          "data": "417574686f72000000686900e0a4b2e0a587e0a496e0a4950057696c6c656d2076616e2053636861696b202877696c6c656d4073636861696b2e636f6d29",
+          "type": "iTXt"
+        },
+        {
+          "data": "436f70797269676874000000686900e0a495e0a589e0a4aae0a580e0a4b0e0a4bee0a487e0a49f00e0a495e0a589e0a4aae0a580e0a4b0e0a4bee0a487e0a49f2057696c6c656d2076616e2053636861696b2c203230313120e0a495e0a4a8e0a4bee0a4a1e0a4be",
+          "type": "iTXt"
+        },
+        {
+          "data": "4465736372697074696f6e000000686900e0a4b5e0a4bfe0a4b5e0a4b0e0a4a300e0a495e0a4b0e0a4a8e0a58720e0a495e0a58720e0a4b2e0a4bfe0a48f20504e4720e0a4aae0a58de0a4b0e0a4bee0a4b0e0a582e0a4aa20e0a495e0a58720e0a4b5e0a4bfe0a4ade0a4bfe0a4a8e0a58de0a4a820e0a4b0e0a482e0a49720e0a4aae0a58de0a4b0e0a495e0a4bee0a4b020e0a4aae0a4b0e0a580e0a495e0a58de0a4b7e0a4a320e0a4ace0a4a8e0a4bee0a4afe0a4be20e0a49be0a4b5e0a4bfe0a4afe0a58be0a48220e0a495e0a4be20e0a48fe0a49520e0a4b8e0a587e0a49f20e0a495e0a4be20e0a48fe0a49520e0a4b8e0a482e0a495e0a4b2e0a4a82e20e0a4b6e0a4bee0a4aee0a4bfe0a4b220e0a495e0a4bee0a4b2e0a58720e0a494e0a4b020e0a4b8e0a4abe0a587e0a4a62c20e0a4b0e0a482e0a4972c20e0a4aae0a588e0a4b2e0a587e0a49fe0a587e0a4a120e0a4b9e0a588e0a4822c20e0a485e0a4b2e0a58de0a4abe0a4be20e0a49ae0a588e0a4a8e0a4b220e0a495e0a58720e0a4b8e0a4bee0a4a520e0a4aae0a4bee0a4b0e0a4a6e0a4b0e0a58de0a4b6e0a4bfe0a4a4e0a4be20e0a4b8e0a58de0a4b5e0a4b0e0a582e0a4aae0a58be0a48220e0a495e0a58720e0a4b8e0a4bee0a4a52e20e0a4b8e0a4ade0a58020e0a4ace0a4bfe0a49f20e0a497e0a4b9e0a4b0e0a4bee0a48820e0a495e0a4b2e0a58de0a4aae0a4a8e0a4be20e0a495e0a58720e0a485e0a4a8e0a581e0a4b8e0a4bee0a4b020e0a495e0a58020e0a485e0a4a8e0a581e0a4aee0a4a4e0a4bf20e0a4a6e0a58020e0a4aee0a58ce0a49ce0a582e0a4a620e0a4b9e0a588e0a4822e",
+          "type": "iTXt"
+        },
+        {
+          "data": "536f667477617265000000686900e0a4b8e0a589e0a4abe0a58de0a49fe0a4b5e0a587e0a4afe0a4b000e0a48fe0a495204e65585473746174696f6e2022706e6d746f706e672027e0a495e0a4be20e0a489e0a4aae0a4afe0a58be0a49720e0a495e0a4b020e0a4b0e0a482e0a49720e0a4aae0a4b020e0a4ace0a4a8e0a4bee0a4afe0a4be20e0a497e0a4afe0a4be2e",
+          "type": "iTXt"
+        },
+        {
+          "data": "446973636c61696d6572000000686900e0a485e0a4b8e0a58de0a4b5e0a580e0a495e0a4b0e0a4a300e0a4abe0a58de0a4b0e0a580e0a4b5e0a587e0a4afe0a4b02e",
+          "type": "iTXt"
+        }
+      ],
+      "color_type": 0,
+      "file": "cthn0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "e4f8e8d8a3fa94747ade63fb2794a00acfd68ae1e4a09c98ab79f21516588bb6",
+      "width": 32
+    },
+    "ctjn0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "5469746c650000006a6100e382bfe382a4e38388e383ab00506e675375697465",
+          "type": "iTXt"
+        },
+        {
+          "data": "417574686f720000006a6100e89197e880850057696c6c656d2076616e2053636861696b202877696c6c656d4073636861696b2e636f6d29",
+          "type": "iTXt"
+        },
+        {
+          "data": "436f707972696768740000006a6100e69cace69687e381b800e89197e4bd9ce6a8a9e382a6e382a3e383ace383a0e383b4e382a1e383b3e382b7e383a3e382a4e382afe38081e382abe3838ae3838032303131",
+          "type": "iTXt"
+        },
+        {
+          "data": "4465736372697074696f6e0000006a6100e6a682e8a68100504e47e5bda2e5bc8fe381aee6a798e38085e381aae889b2e381aee7a8aee9a19ee38292e38386e382b9e38388e38199e3828be3819fe38281e381abe4bd9ce68890e38195e3828ce3819fe382a4e383a1e383bce382b8e381aee382bbe38383e38388e381aee382b3e383b3e38391e382a4e383abe38082e590abe381bee3828ce381a6e38184e3828be381aee381afe9808fe6988ee5baa6e381aee38395e382a9e383bce3839ee38383e38388e381a7e38081e382a2e383abe38395e382a1e38381e383a3e3838de383abe38292e68c81e381a4e38081e799bde9bb92e38081e382abe383a9e383bce38081e38391e383ace38383e38388e381a7e38199e38082e38199e381b9e381a6e381aee38393e38383e38388e6b7b1e5baa6e3818ce5ad98e59ca8e38197e381a6e38184e3828be4bb95e6a798e381abe5be93e381a3e3819fe38193e381a8e3818ce381a7e3818de381bee38197e3819fe38082",
+          "type": "iTXt"
+        },
+        {
+          "data": "536f6674776172650000006a6100e382bde38395e38388e382a6e382a7e382a20022706e6d746f706e6722e38292e4bdbfe794a8e38197e381a64e65585473746174696f6ee889b2e4b88ae381abe4bd9ce68890e38195e3828ce381bee38199e38082",
+          "type": "iTXt"
+        },
+        {
+          "data": "446973636c61696d65720000006a6100e5858de8b2ace4ba8be9a08500e38395e383aae383bce382a6e382a7e382a2e38082",
+          "type": "iTXt"
+        }
+      ],
+      "color_type": 0,
+      "file": "ctjn0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "6bcfff056dc40185f6e10dfa20d58a6840ff9866cdfbc1c7374b90275095449c",
+      "width": 32
+    },
+    "ctzn0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "5469746c6500506e675375697465",
+          "type": "tEXt"
+        },
+        {
+          "data": "417574686f720057696c6c656d20412e4a2e2076616e2053636861696b0a2877696c6c656d4073636861696b2e636f6d29",
+          "type": "tEXt"
+        },
+        {
+          "data": "436f707972696768740000789c73ce2fa82cca4ccf285108cfccc949cd55284bcc53084ece48ccccd65108cecc4b4f2cc82f4a5530b4b434d5b53403008b610fa4",
+          "type": "zTXt"
+        },
+        {
+          "data": "4465736372697074696f6e0000789c2d8eb10ec2300c44f77ec54d4ca5ffc0845810bf605c4322dc384a0c55ff1e57b059be7b777702db52b392672bb007085d7c3ff2424fe9e026e432c30d2edde149860fb56cefd04cad1d7dabe10b2224dcae673cac2de4132e85f53d074b4d86bb12bf0e6bca2ee30f1c5149c5237cc49a3d81b42602272a45f4f71bbc51e935020a6fffe03ee1a48a7bf6e32cd5530f506ddd7b98adcdb93c877d6dace955786f476dd2a5f8f4051ff25604",
+          "type": "zTXt"
+        },
+        {
+          "data": "536f6674776172650000789c732e4a4d2c494d51c8cf534854f04b8d08292e492cc904f292f373f28b144a8b33f3d215940af2724bf20bf2d295f400a6ec1142",
+          "type": "zTXt"
+        },
+        {
+          "data": "446973636c61696d65720000789c732b4a4d2d4f2c4ad5030011550360",
+          "type": "zTXt"
+        }
+      ],
+      "color_type": 0,
+      "file": "ctzn0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "338b4f4db1fa083c7d55e4455ca96381384f1417a1b13bf41c8171fe2653a57c",
+      "width": 32
+    },
+    "exif2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "4d4d002a000000080007011200030000000100010000011a00050000000100000062011b0005000000010000006a01280003000000010002000002130003000000010001000082980002000000170000007287690004000000010000008a000000dc00000048000000010000004800000001323031372057696c6c656d2076616e2053636861696b000000059000000700000004303232309101000700000004010203009286000700000010000000cca00000070000000430313030a001000300000001ffff0000000000004153434949000000506e6753756974650006010300030000000100060000011a0005000000010000012a011b0005000000010000013201280003000000010002000002010004000000010000013a0202000400000001000002970000000000000048000000010000004800000001ffd8ffe000104a46494600010100000100010000ffdb0043000302020302020303030304030304050805050404050a070706080c0a0c0c0b0a0b0b0d0e12100d0e110e0b0b1016101113141515150c0f171816141812141514ffdb00430103040405040509050509140d0b0d1414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414ffc00011080008000803012200021101031101ffc4001f0000010501010101010100000000000000000102030405060708090a0bffc400b5100002010303020403050504040000017d01020300041105122131410613516107227114328191a1082342b1c11552d1f02433627282090a161718191a25262728292a3435363738393a434445464748494a535455565758595a636465666768696a737475767778797a838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9faffc4001f0100030101010101010101010000000000000102030405060708090a0bffc400b51100020102040403040705040400010277000102031104052131061241510761711322328108144291a1b1c109233352f0156272d10a162434e125f11718191a262728292a35363738393a434445464748494a535455565758595a636465666768696a737475767778797a82838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae2e3e4e5e6e7e8e9eaf2f3f4f5f6f7f8f9faffda000c03010002110311003f00fbb106a314d1ab3df248ce80bb02139fbf9f6e47f4e28a28afe63a936ecceba5422d6adbf99fffd900",
+          "type": "eXIf"
+        }
+      ],
+      "color_type": 2,
+      "file": "exif2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1da51abb68d07f665769fdc0ca96f6d60cfff0e3e1afe3fabbaee3f54608196a",
+      "width": 32
+    },
+    "f00n0g08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 0,
+      "file": "f00n0g08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1b6b42772cd1d8cc9e77c431acef49ff871faee738ec4d3751d39c0488ec1d40",
+      "width": 32
+    },
+    "f00n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 2,
+      "file": "f00n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "f9346fe0d2f10ac052979ddf11397c8f456f678893517daf6d5edfe4f008732e",
+      "width": 32
+    },
+    "f01n0g08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 0,
+      "file": "f01n0g08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "744dca4b7e6dc0aca48339f9a089700cca8273e195f3efdb06612c694be305af",
+      "width": 32
+    },
+    "f01n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 2,
+      "file": "f01n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "b46e50cf5bce3c4a581e6ebff09d89e9f97ca8fc051a0b93d98f90850f34eff9",
+      "width": 32
+    },
+    "f02n0g08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 0,
+      "file": "f02n0g08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "703f4a360f18cb1cfb9b7ad503f738b32c516cee619eaa5b5bdd13d0923ec3d7",
+      "width": 32
+    },
+    "f02n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 2,
+      "file": "f02n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "573bc645b4712cb60baa378ed9fcbb84f42ca20b8def7ac7241a01375b63602f",
+      "width": 32
+    },
+    "f03n0g08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 0,
+      "file": "f03n0g08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "dde95e2838c617714eef142bf16248d3d7dd32720f15945054cd31114a854b3f",
+      "width": 32
+    },
+    "f03n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 2,
+      "file": "f03n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "87a69e02d34b4b9ede999cb795456174e51ac3fdd2e96c858eac4a7412ecf114",
+      "width": 32
+    },
+    "f04n0g08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 0,
+      "file": "f04n0g08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "e225880e398cd20b3373c120f8339dd7de1c5745a3cf338962c21348d2526514",
+      "width": 32
+    },
+    "f04n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 2,
+      "file": "f04n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "b074228fa19e5e6f478c3723bf3dc96167039658f423c24140bad067b97be86d",
+      "width": 32
+    },
+    "f99n0g04.png": {
+      "bit_depth": 4,
+      "chunks": [],
+      "color_type": 0,
+      "file": "f99n0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "da8dd384fd15b77e1eca891395bfad752ecb3413dd3a9d296fa4fb5dfba009d0",
+      "width": 32
+    },
+    "g03n0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000088b8",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "g03n0g16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "c42195771d46618d8bcc0299045f0d1daf57c88a1f5a9bf36bde3af47a929f42",
+      "width": 32
+    },
+    "g03n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000088b8",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "g03n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "bd059498d168d035630c557532adabf7673550df1c0f24990df5d065944d8626",
+      "width": 32
+    },
+    "g03n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000088b8",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 3,
+      "file": "g03n3p04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "d63cd125bc0be5185773c076041f6dfb915a2171c568537f7a36526ecb9fdc63",
+      "width": 32
+    },
+    "g04n0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "0000afc8",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "g04n0g16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "c257a975e2d0a88a706848dbfd954c6427a8366c8fa8ccc6a5ebcdf2803b39b1",
+      "width": 32
+    },
+    "g04n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "0000afc8",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "g04n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "b72463bc59fd4207a801682d42ae449a29e1345a0088ac0a067c34d2da94a951",
+      "width": 32
+    },
+    "g04n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "0000afc8",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 3,
+      "file": "g04n3p04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "c38aca77f41979687d86a8e10bcd3ea015403ef503ce836d423678615afc4ef2",
+      "width": 32
+    },
+    "g05n0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "0000d6d8",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "g05n0g16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "0f1d447f3d819785185746b7bfc8693abdda6f6854e379a65247f898dcf135fe",
+      "width": 32
+    },
+    "g05n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "0000d6d8",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "g05n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "59b7c487bc1b77839c86445b64c41c06a64f76b172c7d42aea05bfb698b67fb0",
+      "width": 32
+    },
+    "g05n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "0000d6d8",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 3,
+      "file": "g05n3p04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "8a2da629176a66311f8df9c6cb2bf0c3f3787d99c658e7adc4ad0e1a79c6a8bb",
+      "width": 32
+    },
+    "g07n0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "00011170",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "g07n0g16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "3b3cb604e5f529a40561094919fd57c78ea77ba53b8d27f9a4c2c7ae14f7f7da",
+      "width": 32
+    },
+    "g07n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "00011170",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "g07n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "ba3a35f0dc4f9aaada9549a5eb28c9e7cdfe4a68e3b33e90872e1068b11e50c1",
+      "width": 32
+    },
+    "g07n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "00011170",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 3,
+      "file": "g07n3p04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "293204fd5cbe303b75585daa1bce81f58a7470122fe4fe32655c556bd1c1fbae",
+      "width": 32
+    },
+    "g10n0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "g10n0g16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "ab1af589028d1bf30bd5e72a1920518f1e9560a2b5cd507a1401ed051deb402c",
+      "width": 32
+    },
+    "g10n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "g10n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "8842ba6e1a021e793d671997f99d4daa0c05cf2ce16695eea314aaa5f66e90fd",
+      "width": 32
+    },
+    "g10n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 3,
+      "file": "g10n3p04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "d00fbe69d803d84c7ce64a6fb33dc816c9c7f406272854f1b9ae79bef439149b",
+      "width": 32
+    },
+    "g25n0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "0003d090",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "g25n0g16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1bca48332079c623a1a34cf01f4fe7ee8ef0aeadd28b0bb6a654b56b588c0a3d",
+      "width": 32
+    },
+    "g25n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "0003d090",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "g25n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "dc7c3b15c5fc5869a5023ab795aefddd5b9f0216aaf18c9ffc46b44f3f1a1952",
+      "width": 32
+    },
+    "g25n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "0003d090",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 3,
+      "file": "g25n3p04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "fe3ceb41f886812b7ea146228409891bee96f0763b6418c49aa629da671bc47e",
+      "width": 32
+    },
+    "oi1n0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "oi1n0g16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "204723751f9decf328fb2cf1e072d7067f661fc4dc84b47c5a367fe8e4095151",
+      "width": 32
+    },
+    "oi1n2c16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "oi1n2c16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    },
+    "oi2n0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "oi2n0g16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "204723751f9decf328fb2cf1e072d7067f661fc4dc84b47c5a367fe8e4095151",
+      "width": 32
+    },
+    "oi2n2c16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "oi2n2c16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    },
+    "oi4n0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "oi4n0g16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "204723751f9decf328fb2cf1e072d7067f661fc4dc84b47c5a367fe8e4095151",
+      "width": 32
+    },
+    "oi4n2c16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "oi4n2c16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    },
+    "oi9n0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "oi9n0g16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "204723751f9decf328fb2cf1e072d7067f661fc4dc84b47c5a367fe8e4095151",
+      "width": 32
+    },
+    "oi9n2c16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "oi9n2c16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    },
+    "pp0n2c16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "pp0n2c16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    },
+    "pp0n6a08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 6,
+      "file": "pp0n6a08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "39351ef40b2984cebc26204cad39ce05741f1b3d60af5103f65ccdc05eede639",
+      "width": 32
+    },
+    "ps1n0g08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "7369782d637562650008000000ff0000000033ff0000000066ff0000000099ff00000000ccff00000000ffff0000003300ff0000003333ff0000003366ff0000003399ff00000033ccff00000033ffff0000006600ff0000006633ff0000006666ff0000006699ff00000066ccff00000066ffff0000009900ff0000009933ff0000009966ff0000009999ff00000099ccff00000099ffff000000cc00ff000000cc33ff000000cc66ff000000cc99ff000000ccccff000000ccffff000000ff00ff000000ff33ff000000ff66ff000000ff99ff000000ffccff000000ffffff0000330000ff0000330033ff0000330066ff0000330099ff00003300ccff00003300ffff0000333300ff0000333333ff0000333366ff0000333399ff00003333ccff00003333ffff0000336600ff0000336633ff0000336666ff0000336699ff00003366ccff00003366ffff0000339900ff0000339933ff0000339966ff0000339999ff00003399ccff00003399ffff000033cc00ff000033cc33ff000033cc66ff000033cc99ff000033ccccff000033ccffff000033ff00ff000033ff33ff000033ff66ff000033ff99ff000033ffccff000033ffffff0000660000ff0000660033ff0000660066ff0000660099ff00006600ccff00006600ffff0000663300ff0000663333ff0000663366ff0000663399ff00006633ccff00006633ffff0000666600ff0000666633ff0000666666ff0000666699ff00006666ccff00006666ffff0000669900ff0000669933ff0000669966ff0000669999ff00006699ccff00006699ffff000066cc00ff000066cc33ff000066cc66ff000066cc99ff000066ccccff000066ccffff000066ff00ff000066ff33ff000066ff66ff000066ff99ff000066ffccff000066ffffff0000990000ff0000990033ff0000990066ff0000990099ff00009900ccff00009900ffff0000993300ff0000993333ff0000993366ff0000993399ff00009933ccff00009933ffff0000996600ff0000996633ff0000996666ff0000996699ff00009966ccff00009966ffff0000999900ff0000999933ff0000999966ff0000999999ff00009999ccff00009999ffff000099cc00ff000099cc33ff000099cc66ff000099cc99ff000099ccccff000099ccffff000099ff00ff000099ff33ff000099ff66ff000099ff99ff000099ffccff000099ffffff0000cc0000ff0000cc0033ff0000cc0066ff0000cc0099ff0000cc00ccff0000cc00ffff0000cc3300ff0000cc3333ff0000cc3366ff0000cc3399ff0000cc33ccff0000cc33ffff0000cc6600ff0000cc6633ff0000cc6666ff0000cc6699ff0000cc66ccff0000cc66ffff0000cc9900ff0000cc9933ff0000cc9966ff0000cc9999ff0000cc99ccff0000cc99ffff0000cccc00ff0000cccc33ff0000cccc66ff0000cccc99ff0000ccccccff0000ccccffff0000ccff00ff0000ccff33ff0000ccff66ff0000ccff99ff0000ccffccff0000ccffffff0000ff0000ff0000ff0033ff0000ff0066ff0000ff0099ff0000ff00ccff0000ff00ffff0000ff3300ff0000ff3333ff0000ff3366ff0000ff3399ff0000ff33ccff0000ff33ffff0000ff6600ff0000ff6633ff0000ff6666ff0000ff6699ff0000ff66ccff0000ff66ffff0000ff9900ff0000ff9933ff0000ff9966ff0000ff9999ff0000ff99ccff0000ff99ffff0000ffcc00ff0000ffcc33ff0000ffcc66ff0000ffcc99ff0000ffccccff0000ffccffff0000ffff00ff0000ffff33ff0000ffff66ff0000ffff99ff0000ffffccff0000ffffffff0000",
+          "type": "sPLT"
+        }
+      ],
+      "color_type": 0,
+      "file": "ps1n0g08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "0e28a66bad84883f242e337e2da1783a5ef9cc890b313ac21811e32657b9919e",
+      "width": 32
+    },
+    "ps1n2c16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "7369782d637562650008000000ff0000000033ff0000000066ff0000000099ff00000000ccff00000000ffff0000003300ff0000003333ff0000003366ff0000003399ff00000033ccff00000033ffff0000006600ff0000006633ff0000006666ff0000006699ff00000066ccff00000066ffff0000009900ff0000009933ff0000009966ff0000009999ff00000099ccff00000099ffff000000cc00ff000000cc33ff000000cc66ff000000cc99ff000000ccccff000000ccffff000000ff00ff000000ff33ff000000ff66ff000000ff99ff000000ffccff000000ffffff0000330000ff0000330033ff0000330066ff0000330099ff00003300ccff00003300ffff0000333300ff0000333333ff0000333366ff0000333399ff00003333ccff00003333ffff0000336600ff0000336633ff0000336666ff0000336699ff00003366ccff00003366ffff0000339900ff0000339933ff0000339966ff0000339999ff00003399ccff00003399ffff000033cc00ff000033cc33ff000033cc66ff000033cc99ff000033ccccff000033ccffff000033ff00ff000033ff33ff000033ff66ff000033ff99ff000033ffccff000033ffffff0000660000ff0000660033ff0000660066ff0000660099ff00006600ccff00006600ffff0000663300ff0000663333ff0000663366ff0000663399ff00006633ccff00006633ffff0000666600ff0000666633ff0000666666ff0000666699ff00006666ccff00006666ffff0000669900ff0000669933ff0000669966ff0000669999ff00006699ccff00006699ffff000066cc00ff000066cc33ff000066cc66ff000066cc99ff000066ccccff000066ccffff000066ff00ff000066ff33ff000066ff66ff000066ff99ff000066ffccff000066ffffff0000990000ff0000990033ff0000990066ff0000990099ff00009900ccff00009900ffff0000993300ff0000993333ff0000993366ff0000993399ff00009933ccff00009933ffff0000996600ff0000996633ff0000996666ff0000996699ff00009966ccff00009966ffff0000999900ff0000999933ff0000999966ff0000999999ff00009999ccff00009999ffff000099cc00ff000099cc33ff000099cc66ff000099cc99ff000099ccccff000099ccffff000099ff00ff000099ff33ff000099ff66ff000099ff99ff000099ffccff000099ffffff0000cc0000ff0000cc0033ff0000cc0066ff0000cc0099ff0000cc00ccff0000cc00ffff0000cc3300ff0000cc3333ff0000cc3366ff0000cc3399ff0000cc33ccff0000cc33ffff0000cc6600ff0000cc6633ff0000cc6666ff0000cc6699ff0000cc66ccff0000cc66ffff0000cc9900ff0000cc9933ff0000cc9966ff0000cc9999ff0000cc99ccff0000cc99ffff0000cccc00ff0000cccc33ff0000cccc66ff0000cccc99ff0000ccccccff0000ccccffff0000ccff00ff0000ccff33ff0000ccff66ff0000ccff99ff0000ccffccff0000ccffffff0000ff0000ff0000ff0033ff0000ff0066ff0000ff0099ff0000ff00ccff0000ff00ffff0000ff3300ff0000ff3333ff0000ff3366ff0000ff3399ff0000ff33ccff0000ff33ffff0000ff6600ff0000ff6633ff0000ff6666ff0000ff6699ff0000ff66ccff0000ff66ffff0000ff9900ff0000ff9933ff0000ff9966ff0000ff9999ff0000ff99ccff0000ff99ffff0000ffcc00ff0000ffcc33ff0000ffcc66ff0000ffcc99ff0000ffccccff0000ffccffff0000ffff00ff0000ffff33ff0000ffff66ff0000ffff99ff0000ffffccff0000ffffffff0000",
+          "type": "sPLT"
+        }
+      ],
+      "color_type": 2,
+      "file": "ps1n2c16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    },
+    "ps2n0g08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "7369782d63756265001000000000000000ff000000000000003300ff000000000000006600ff000000000000009900ff00000000000000cc00ff00000000000000ff00ff000000000033000000ff000000000033003300ff000000000033006600ff000000000033009900ff00000000003300cc00ff00000000003300ff00ff000000000066000000ff000000000066003300ff000000000066006600ff000000000066009900ff00000000006600cc00ff00000000006600ff00ff000000000099000000ff000000000099003300ff000000000099006600ff000000000099009900ff00000000009900cc00ff00000000009900ff00ff0000000000cc000000ff0000000000cc003300ff0000000000cc006600ff0000000000cc009900ff0000000000cc00cc00ff0000000000cc00ff00ff0000000000ff000000ff0000000000ff003300ff0000000000ff006600ff0000000000ff009900ff0000000000ff00cc00ff0000000000ff00ff00ff000000330000000000ff000000330000003300ff000000330000006600ff000000330000009900ff00000033000000cc00ff00000033000000ff00ff000000330033000000ff000000330033003300ff000000330033006600ff000000330033009900ff00000033003300cc00ff00000033003300ff00ff000000330066000000ff000000330066003300ff000000330066006600ff000000330066009900ff00000033006600cc00ff00000033006600ff00ff000000330099000000ff000000330099003300ff000000330099006600ff000000330099009900ff00000033009900cc00ff00000033009900ff00ff0000003300cc000000ff0000003300cc003300ff0000003300cc006600ff0000003300cc009900ff0000003300cc00cc00ff0000003300cc00ff00ff0000003300ff000000ff0000003300ff003300ff0000003300ff006600ff0000003300ff009900ff0000003300ff00cc00ff0000003300ff00ff00ff000000660000000000ff000000660000003300ff000000660000006600ff000000660000009900ff00000066000000cc00ff00000066000000ff00ff000000660033000000ff000000660033003300ff000000660033006600ff000000660033009900ff00000066003300cc00ff00000066003300ff00ff000000660066000000ff000000660066003300ff000000660066006600ff000000660066009900ff00000066006600cc00ff00000066006600ff00ff000000660099000000ff000000660099003300ff000000660099006600ff000000660099009900ff00000066009900cc00ff00000066009900ff00ff0000006600cc000000ff0000006600cc003300ff0000006600cc006600ff0000006600cc009900ff0000006600cc00cc00ff0000006600cc00ff00ff0000006600ff000000ff0000006600ff003300ff0000006600ff006600ff0000006600ff009900ff0000006600ff00cc00ff0000006600ff00ff00ff000000990000000000ff000000990000003300ff000000990000006600ff000000990000009900ff00000099000000cc00ff00000099000000ff00ff000000990033000000ff000000990033003300ff000000990033006600ff000000990033009900ff00000099003300cc00ff00000099003300ff00ff000000990066000000ff000000990066003300ff000000990066006600ff000000990066009900ff00000099006600cc00ff00000099006600ff00ff000000990099000000ff000000990099003300ff000000990099006600ff000000990099009900ff00000099009900cc00ff00000099009900ff00ff0000009900cc000000ff0000009900cc003300ff0000009900cc006600ff0000009900cc009900ff0000009900cc00cc00ff0000009900cc00ff00ff0000009900ff000000ff0000009900ff003300ff0000009900ff006600ff0000009900ff009900ff0000009900ff00cc00ff0000009900ff00ff00ff000000cc0000000000ff000000cc0000003300ff000000cc0000006600ff000000cc0000009900ff000000cc000000cc00ff000000cc000000ff00ff000000cc0033000000ff000000cc0033003300ff000000cc0033006600ff000000cc0033009900ff000000cc003300cc00ff000000cc003300ff00ff000000cc0066000000ff000000cc0066003300ff000000cc0066006600ff000000cc0066009900ff000000cc006600cc00ff000000cc006600ff00ff000000cc0099000000ff000000cc0099003300ff000000cc0099006600ff000000cc0099009900ff000000cc009900cc00ff000000cc009900ff00ff000000cc00cc000000ff000000cc00cc003300ff000000cc00cc006600ff000000cc00cc009900ff000000cc00cc00cc00ff000000cc00cc00ff00ff000000cc00ff000000ff000000cc00ff003300ff000000cc00ff006600ff000000cc00ff009900ff000000cc00ff00cc00ff000000cc00ff00ff00ff000000ff0000000000ff000000ff0000003300ff000000ff0000006600ff000000ff0000009900ff000000ff000000cc00ff000000ff000000ff00ff000000ff0033000000ff000000ff0033003300ff000000ff0033006600ff000000ff0033009900ff000000ff003300cc00ff000000ff003300ff00ff000000ff0066000000ff000000ff0066003300ff000000ff0066006600ff000000ff0066009900ff000000ff006600cc00ff000000ff006600ff00ff000000ff0099000000ff000000ff0099003300ff000000ff0099006600ff000000ff0099009900ff000000ff009900cc00ff000000ff009900ff00ff000000ff00cc000000ff000000ff00cc003300ff000000ff00cc006600ff000000ff00cc009900ff000000ff00cc00cc00ff000000ff00cc00ff00ff000000ff00ff000000ff000000ff00ff003300ff000000ff00ff006600ff000000ff00ff009900ff000000ff00ff00cc00ff000000ff00ff00ff00ff0000",
+          "type": "sPLT"
+        }
+      ],
+      "color_type": 0,
+      "file": "ps2n0g08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "0e28a66bad84883f242e337e2da1783a5ef9cc890b313ac21811e32657b9919e",
+      "width": 32
+    },
+    "ps2n2c16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "7369782d63756265001000000000000000ff000000000000003300ff000000000000006600ff000000000000009900ff00000000000000cc00ff00000000000000ff00ff000000000033000000ff000000000033003300ff000000000033006600ff000000000033009900ff00000000003300cc00ff00000000003300ff00ff000000000066000000ff000000000066003300ff000000000066006600ff000000000066009900ff00000000006600cc00ff00000000006600ff00ff000000000099000000ff000000000099003300ff000000000099006600ff000000000099009900ff00000000009900cc00ff00000000009900ff00ff0000000000cc000000ff0000000000cc003300ff0000000000cc006600ff0000000000cc009900ff0000000000cc00cc00ff0000000000cc00ff00ff0000000000ff000000ff0000000000ff003300ff0000000000ff006600ff0000000000ff009900ff0000000000ff00cc00ff0000000000ff00ff00ff000000330000000000ff000000330000003300ff000000330000006600ff000000330000009900ff00000033000000cc00ff00000033000000ff00ff000000330033000000ff000000330033003300ff000000330033006600ff000000330033009900ff00000033003300cc00ff00000033003300ff00ff000000330066000000ff000000330066003300ff000000330066006600ff000000330066009900ff00000033006600cc00ff00000033006600ff00ff000000330099000000ff000000330099003300ff000000330099006600ff000000330099009900ff00000033009900cc00ff00000033009900ff00ff0000003300cc000000ff0000003300cc003300ff0000003300cc006600ff0000003300cc009900ff0000003300cc00cc00ff0000003300cc00ff00ff0000003300ff000000ff0000003300ff003300ff0000003300ff006600ff0000003300ff009900ff0000003300ff00cc00ff0000003300ff00ff00ff000000660000000000ff000000660000003300ff000000660000006600ff000000660000009900ff00000066000000cc00ff00000066000000ff00ff000000660033000000ff000000660033003300ff000000660033006600ff000000660033009900ff00000066003300cc00ff00000066003300ff00ff000000660066000000ff000000660066003300ff000000660066006600ff000000660066009900ff00000066006600cc00ff00000066006600ff00ff000000660099000000ff000000660099003300ff000000660099006600ff000000660099009900ff00000066009900cc00ff00000066009900ff00ff0000006600cc000000ff0000006600cc003300ff0000006600cc006600ff0000006600cc009900ff0000006600cc00cc00ff0000006600cc00ff00ff0000006600ff000000ff0000006600ff003300ff0000006600ff006600ff0000006600ff009900ff0000006600ff00cc00ff0000006600ff00ff00ff000000990000000000ff000000990000003300ff000000990000006600ff000000990000009900ff00000099000000cc00ff00000099000000ff00ff000000990033000000ff000000990033003300ff000000990033006600ff000000990033009900ff00000099003300cc00ff00000099003300ff00ff000000990066000000ff000000990066003300ff000000990066006600ff000000990066009900ff00000099006600cc00ff00000099006600ff00ff000000990099000000ff000000990099003300ff000000990099006600ff000000990099009900ff00000099009900cc00ff00000099009900ff00ff0000009900cc000000ff0000009900cc003300ff0000009900cc006600ff0000009900cc009900ff0000009900cc00cc00ff0000009900cc00ff00ff0000009900ff000000ff0000009900ff003300ff0000009900ff006600ff0000009900ff009900ff0000009900ff00cc00ff0000009900ff00ff00ff000000cc0000000000ff000000cc0000003300ff000000cc0000006600ff000000cc0000009900ff000000cc000000cc00ff000000cc000000ff00ff000000cc0033000000ff000000cc0033003300ff000000cc0033006600ff000000cc0033009900ff000000cc003300cc00ff000000cc003300ff00ff000000cc0066000000ff000000cc0066003300ff000000cc0066006600ff000000cc0066009900ff000000cc006600cc00ff000000cc006600ff00ff000000cc0099000000ff000000cc0099003300ff000000cc0099006600ff000000cc0099009900ff000000cc009900cc00ff000000cc009900ff00ff000000cc00cc000000ff000000cc00cc003300ff000000cc00cc006600ff000000cc00cc009900ff000000cc00cc00cc00ff000000cc00cc00ff00ff000000cc00ff000000ff000000cc00ff003300ff000000cc00ff006600ff000000cc00ff009900ff000000cc00ff00cc00ff000000cc00ff00ff00ff000000ff0000000000ff000000ff0000003300ff000000ff0000006600ff000000ff0000009900ff000000ff000000cc00ff000000ff000000ff00ff000000ff0033000000ff000000ff0033003300ff000000ff0033006600ff000000ff0033009900ff000000ff003300cc00ff000000ff003300ff00ff000000ff0066000000ff000000ff0066003300ff000000ff0066006600ff000000ff0066009900ff000000ff006600cc00ff000000ff006600ff00ff000000ff0099000000ff000000ff0099003300ff000000ff0099006600ff000000ff0099009900ff000000ff009900cc00ff000000ff009900ff00ff000000ff00cc000000ff000000ff00cc003300ff000000ff00cc006600ff000000ff00cc009900ff000000ff00cc00cc00ff000000ff00cc00ff00ff000000ff00ff000000ff000000ff00ff003300ff000000ff00ff006600ff000000ff00ff009900ff000000ff00ff00cc00ff000000ff00ff00ff00ff0000",
+          "type": "sPLT"
+        }
+      ],
+      "color_type": 2,
+      "file": "ps2n2c16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    },
+    "s01i3p01.png": {
+      "bit_depth": 1,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s01i3p01.png",
+      "height": 1,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "270f77590f3e066f153927cdcf1e873173c81741295f62afbea586586ed46a79",
+      "width": 1
+    },
+    "s01n3p01.png": {
+      "bit_depth": 1,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s01n3p01.png",
+      "height": 1,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "270f77590f3e066f153927cdcf1e873173c81741295f62afbea586586ed46a79",
+      "width": 1
+    },
+    "s02i3p01.png": {
+      "bit_depth": 1,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s02i3p01.png",
+      "height": 2,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "9fcf13754821fb43ca93d55cdfa7b01bc7791624d3335b3960d7afa3e07be7f3",
+      "width": 2
+    },
+    "s02n3p01.png": {
+      "bit_depth": 1,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s02n3p01.png",
+      "height": 2,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "9fcf13754821fb43ca93d55cdfa7b01bc7791624d3335b3960d7afa3e07be7f3",
+      "width": 2
+    },
+    "s03i3p01.png": {
+      "bit_depth": 1,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s03i3p01.png",
+      "height": 3,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "b47f5cd2ed940218f5e0059381a2733ba0167be53835c05c1b2d2fdfa60314b8",
+      "width": 3
+    },
+    "s03n3p01.png": {
+      "bit_depth": 1,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s03n3p01.png",
+      "height": 3,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "b47f5cd2ed940218f5e0059381a2733ba0167be53835c05c1b2d2fdfa60314b8",
+      "width": 3
+    },
+    "s04i3p01.png": {
+      "bit_depth": 1,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s04i3p01.png",
+      "height": 4,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "2c41f2bd555067924050611500c6c7ebb65d36c49c89396a8d194d672dee36b5",
+      "width": 4
+    },
+    "s04n3p01.png": {
+      "bit_depth": 1,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s04n3p01.png",
+      "height": 4,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "2c41f2bd555067924050611500c6c7ebb65d36c49c89396a8d194d672dee36b5",
+      "width": 4
+    },
+    "s05i3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s05i3p02.png",
+      "height": 5,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "231c98378c866b0319e4b4f5e02c307b4bfa71582a346cf8c95aafad0352e4d7",
+      "width": 5
+    },
+    "s05n3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s05n3p02.png",
+      "height": 5,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "231c98378c866b0319e4b4f5e02c307b4bfa71582a346cf8c95aafad0352e4d7",
+      "width": 5
+    },
+    "s06i3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s06i3p02.png",
+      "height": 6,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "04a14925772e8c5c3ff446cec2832c376edcaa1703a0923f0ac58fa0776bc268",
+      "width": 6
+    },
+    "s06n3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s06n3p02.png",
+      "height": 6,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "04a14925772e8c5c3ff446cec2832c376edcaa1703a0923f0ac58fa0776bc268",
+      "width": 6
+    },
+    "s07i3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s07i3p02.png",
+      "height": 7,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "bab56b306d52a5ebdec1415a47e33a0b35bc34aec3b739f7de136076fbffadd2",
+      "width": 7
+    },
+    "s07n3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s07n3p02.png",
+      "height": 7,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "bab56b306d52a5ebdec1415a47e33a0b35bc34aec3b739f7de136076fbffadd2",
+      "width": 7
+    },
+    "s08i3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s08i3p02.png",
+      "height": 8,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "b30417d899355a86397c9379e51a2f7279dad1079234006a0e5dcad2e8a96258",
+      "width": 8
+    },
+    "s08n3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s08n3p02.png",
+      "height": 8,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "b30417d899355a86397c9379e51a2f7279dad1079234006a0e5dcad2e8a96258",
+      "width": 8
+    },
+    "s09i3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s09i3p02.png",
+      "height": 9,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "75cb71a4fd7712d0c7eecf9a78cf9c8410345a78a9a84260759d40bf85b84f0a",
+      "width": 9
+    },
+    "s09n3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s09n3p02.png",
+      "height": 9,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "75cb71a4fd7712d0c7eecf9a78cf9c8410345a78a9a84260759d40bf85b84f0a",
+      "width": 9
+    },
+    "s32i3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s32i3p04.png",
+      "height": 32,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "642d50618698e30b9e42f8c1e9b8055ce7785d1821d98b329df356ab4ec02bc0",
+      "width": 32
+    },
+    "s32n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s32n3p04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "642d50618698e30b9e42f8c1e9b8055ce7785d1821d98b329df356ab4ec02bc0",
+      "width": 32
+    },
+    "s33i3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s33i3p04.png",
+      "height": 33,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "f83a506790c0f76a203ed792df796e3783df68838f5ffae7e42ac5a88d2314a7",
+      "width": 33
+    },
+    "s33n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s33n3p04.png",
+      "height": 33,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "f83a506790c0f76a203ed792df796e3783df68838f5ffae7e42ac5a88d2314a7",
+      "width": 33
+    },
+    "s34i3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s34i3p04.png",
+      "height": 34,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "224a4dcd1a54b57fc5cf3ae70b731c64416bf7d763672e49d6415b87f2ded282",
+      "width": 34
+    },
+    "s34n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s34n3p04.png",
+      "height": 34,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "224a4dcd1a54b57fc5cf3ae70b731c64416bf7d763672e49d6415b87f2ded282",
+      "width": 34
+    },
+    "s35i3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s35i3p04.png",
+      "height": 35,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "5d462d8dad6ba6531ed83d025b0b3f1f7b7b3d61a9dafdacfcd69de7ab995287",
+      "width": 35
+    },
+    "s35n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s35n3p04.png",
+      "height": 35,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "5d462d8dad6ba6531ed83d025b0b3f1f7b7b3d61a9dafdacfcd69de7ab995287",
+      "width": 35
+    },
+    "s36i3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s36i3p04.png",
+      "height": 36,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "0a7cb5473eeeb2a2b7b0eb4cbd3e39fc86a14fb72dac3e674e5f70c540e7542d",
+      "width": 36
+    },
+    "s36n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s36n3p04.png",
+      "height": 36,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "0a7cb5473eeeb2a2b7b0eb4cbd3e39fc86a14fb72dac3e674e5f70c540e7542d",
+      "width": 36
+    },
+    "s37i3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s37i3p04.png",
+      "height": 37,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "512004bde75b40d7540a0fe86d4dc31bfd2a65db9aaf4995427fdd3763f4fc5a",
+      "width": 37
+    },
+    "s37n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s37n3p04.png",
+      "height": 37,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "512004bde75b40d7540a0fe86d4dc31bfd2a65db9aaf4995427fdd3763f4fc5a",
+      "width": 37
+    },
+    "s38i3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s38i3p04.png",
+      "height": 38,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "f60560c903e59b2cf03ad5ffb2974f6389030ec264eb7f5a959b72d014a3e598",
+      "width": 38
+    },
+    "s38n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s38n3p04.png",
+      "height": 38,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "f60560c903e59b2cf03ad5ffb2974f6389030ec264eb7f5a959b72d014a3e598",
+      "width": 38
+    },
+    "s39i3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s39i3p04.png",
+      "height": 39,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "b1e4b2b075c2381936ba145528a94d47301c2f347562d9aa0b7f37a47f9b0f45",
+      "width": 39
+    },
+    "s39n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s39n3p04.png",
+      "height": 39,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "b1e4b2b075c2381936ba145528a94d47301c2f347562d9aa0b7f37a47f9b0f45",
+      "width": 39
+    },
+    "s40i3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s40i3p04.png",
+      "height": 40,
+      "interlace": 1,
+      "pixels_sha256_16rgba": "dd73a25ad4b9601dd7b2a5e331965c97e1f8d2ee4cd164da527becb053159a6f",
+      "width": 40
+    },
+    "s40n3p04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "040404",
+          "type": "sBIT"
+        }
+      ],
+      "color_type": 3,
+      "file": "s40n3p04.png",
+      "height": 40,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "dd73a25ad4b9601dd7b2a5e331965c97e1f8d2ee4cd164da527becb053159a6f",
+      "width": 40
+    },
+    "tbbn0g04.png": {
+      "bit_depth": 4,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "000f",
+          "type": "tRNS"
+        },
+        {
+          "data": "0000",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 0,
+      "file": "tbbn0g04.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "b083d7d18d68ea10e73ad298ee11072244ea9aeebdbe603b055a4d2c005504f5",
+      "width": 32
+    },
+    "tbbn2c16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "ffffffffffff",
+          "type": "tRNS"
+        },
+        {
+          "data": "00000000ffff",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 2,
+      "file": "tbbn2c16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "6227d1ca9d1d029636bdabfe2aa4b4c39a39ebb0f2df991e7f35700510f045f9",
+      "width": 32
+    },
+    "tbbn3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "00",
+          "type": "tRNS"
+        },
+        {
+          "data": "f5",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 3,
+      "file": "tbbn3p08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "41ef0819fce2ae080c676867bad7244a613be7d2c9ffd787115e6566d3124a2e",
+      "width": 32
+    },
+    "tbgn2c16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "ffffffffffff",
+          "type": "tRNS"
+        },
+        {
+          "data": "0000ffff0000",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 2,
+      "file": "tbgn2c16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "6227d1ca9d1d029636bdabfe2aa4b4c39a39ebb0f2df991e7f35700510f045f9",
+      "width": 32
+    },
+    "tbgn3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "00",
+          "type": "tRNS"
+        },
+        {
+          "data": "f5",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 3,
+      "file": "tbgn3p08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "41ef0819fce2ae080c676867bad7244a613be7d2c9ffd787115e6566d3124a2e",
+      "width": 32
+    },
+    "tbrn2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "00ff00ff00ff",
+          "type": "tRNS"
+        },
+        {
+          "data": "00ff00000000",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 2,
+      "file": "tbrn2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "6227d1ca9d1d029636bdabfe2aa4b4c39a39ebb0f2df991e7f35700510f045f9",
+      "width": 32
+    },
+    "tbwn0g16.png": {
+      "bit_depth": 16,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "ffff",
+          "type": "tRNS"
+        },
+        {
+          "data": "ffff",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 0,
+      "file": "tbwn0g16.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "512843e1585159bc4ea9bfe33a221c5b64296e0f773210615704f4a64c0533dc",
+      "width": 32
+    },
+    "tbwn3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "00",
+          "type": "tRNS"
+        },
+        {
+          "data": "00",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 3,
+      "file": "tbwn3p08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "41ef0819fce2ae080c676867bad7244a613be7d2c9ffd787115e6566d3124a2e",
+      "width": 32
+    },
+    "tbyn3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "00",
+          "type": "tRNS"
+        },
+        {
+          "data": "f5",
+          "type": "bKGD"
+        }
+      ],
+      "color_type": 3,
+      "file": "tbyn3p08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "41ef0819fce2ae080c676867bad7244a613be7d2c9ffd787115e6566d3124a2e",
+      "width": 32
+    },
+    "tm3n3p02.png": {
+      "bit_depth": 2,
+      "chunks": [
+        {
+          "data": "0055aa",
+          "type": "tRNS"
+        }
+      ],
+      "color_type": 3,
+      "file": "tm3n3p02.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1ec1c1204edbaed6101dabf8a0f5744f7ad36eab101878993a3791b5455acde2",
+      "width": 32
+    },
+    "tp0n0g08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 0,
+      "file": "tp0n0g08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "d363ff9b39ba10793ef7db4de9f09934676ad4a6937ed61fec56117acf7fd84c",
+      "width": 32
+    },
+    "tp0n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 2,
+      "file": "tp0n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "eb370d542f578fe4941475f0f08f4549c0ce5ac94c48383ee5d73917322494b0",
+      "width": 32
+    },
+    "tp0n3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        }
+      ],
+      "color_type": 3,
+      "file": "tp0n3p08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "e0a9377a245d16b9037af3cc6abe32f32fc61cf16d0457cee2c16f08b1a4c0d9",
+      "width": 32
+    },
+    "tp1n3p08.png": {
+      "bit_depth": 8,
+      "chunks": [
+        {
+          "data": "000186a0",
+          "type": "gAMA"
+        },
+        {
+          "data": "00",
+          "type": "tRNS"
+        }
+      ],
+      "color_type": 3,
+      "file": "tp1n3p08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "41ef0819fce2ae080c676867bad7244a613be7d2c9ffd787115e6566d3124a2e",
+      "width": 32
+    },
+    "xc1n0g08.png": {
+      "bit_depth": 8,
+      "color_type": 1,
+      "corrupt": true,
+      "file": "xc1n0g08.png",
+      "height": 32,
+      "interlace": 0,
+      "pypng_error": "FormatError: FormatError: invalid colour type 1",
+      "width": 32
+    },
+    "xc9n2c08.png": {
+      "bit_depth": 8,
+      "color_type": 9,
+      "corrupt": true,
+      "file": "xc9n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pypng_error": "FormatError: FormatError: invalid colour type 9",
+      "width": 32
+    },
+    "xcrn0g04.png": {
+      "corrupt": true,
+      "file": "xcrn0g04.png",
+      "pypng_error": "Error: Error: not a PNG or no IHDR"
+    },
+    "xcsn0g01.png": {
+      "bit_depth": 1,
+      "color_type": 0,
+      "corrupt": true,
+      "file": "xcsn0g01.png",
+      "height": 32,
+      "interlace": 0,
+      "pypng_error": "ChunkError: ChunkError: Checksum error in IDAT chunk: 0x4353554D != 0xD02F14C9.",
+      "width": 32
+    },
+    "xd0n2c08.png": {
+      "bit_depth": 0,
+      "color_type": 2,
+      "corrupt": true,
+      "file": "xd0n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pypng_error": "FormatError: FormatError: invalid bit depth 0",
+      "width": 32
+    },
+    "xd3n2c08.png": {
+      "bit_depth": 3,
+      "color_type": 2,
+      "corrupt": true,
+      "file": "xd3n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pypng_error": "FormatError: FormatError: invalid bit depth 3",
+      "width": 32
+    },
+    "xd9n2c08.png": {
+      "bit_depth": 99,
+      "color_type": 2,
+      "corrupt": true,
+      "file": "xd9n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pypng_error": "FormatError: FormatError: invalid bit depth 99",
+      "width": 32
+    },
+    "xdtn0g01.png": {
+      "bit_depth": 1,
+      "color_type": 0,
+      "corrupt": true,
+      "file": "xdtn0g01.png",
+      "height": 32,
+      "interlace": 0,
+      "pypng_error": "FormatError: FormatError: This PNG file has no IDAT chunks.",
+      "width": 32
+    },
+    "xhdn0g08.png": {
+      "bit_depth": 8,
+      "color_type": 0,
+      "corrupt": true,
+      "file": "xhdn0g08.png",
+      "height": 32,
+      "interlace": 0,
+      "pypng_error": "ChunkError: ChunkError: Checksum error in IHDR chunk: 0x4353554D != 0x56112528.",
+      "width": 32
+    },
+    "xlfn0g04.png": {
+      "corrupt": true,
+      "file": "xlfn0g04.png",
+      "pypng_error": "Error: Error: not a PNG or no IHDR"
+    },
+    "xs1n0g01.png": {
+      "corrupt": true,
+      "file": "xs1n0g01.png",
+      "pypng_error": "Error: Error: not a PNG or no IHDR"
+    },
+    "xs2n0g01.png": {
+      "corrupt": true,
+      "file": "xs2n0g01.png",
+      "pypng_error": "Error: Error: not a PNG or no IHDR"
+    },
+    "xs4n0g01.png": {
+      "corrupt": true,
+      "file": "xs4n0g01.png",
+      "pypng_error": "Error: Error: not a PNG or no IHDR"
+    },
+    "xs7n0g01.png": {
+      "corrupt": true,
+      "file": "xs7n0g01.png",
+      "pypng_error": "Error: Error: not a PNG or no IHDR"
+    },
+    "z00n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 2,
+      "file": "z00n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    },
+    "z03n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 2,
+      "file": "z03n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    },
+    "z06n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 2,
+      "file": "z06n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    },
+    "z09n2c08.png": {
+      "bit_depth": 8,
+      "chunks": [],
+      "color_type": 2,
+      "file": "z09n2c08.png",
+      "height": 32,
+      "interlace": 0,
+      "pixels_sha256_16rgba": "1a380f2a243fb72e267d7cbbbabc10421b2a2556a2a613b1a6ec6bee984294a9",
+      "width": 32
+    }
+  },
+  "generated_by": "scripts/make-fixtures.py",
+  "pngsuite": "PngSuite-2017jul19.zip (http://www.schaik.com/pngsuite/)",
+  "pypng_version": "0.20220715.0"
+}

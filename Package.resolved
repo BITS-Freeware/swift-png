@@ -1,0 +1,15 @@
+{
+  "originHash" : "f49b64d270ce018109d3a3cdea21680be95a94ba88ae68f31fe777c50aca312f",
+  "pins" : [
+    {
+      "identity" : "swift-deflate",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/BITS-Freeware/swift-deflate",
+      "state" : {
+        "revision" : "787e800e8b6c162a495a67378d5d00253aa4bcd8",
+        "version" : "0.2.1"
+      }
+    }
+  ],
+  "version" : 3
+}
