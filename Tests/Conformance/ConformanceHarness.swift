@@ -141,6 +141,51 @@ final class ConformanceHarnessTests: XCTestCase {
         print("[conformance] M2: \(pixelsMatch) images decode and match the fixture, \(decodeFailed.count) fail to decode")
         XCTAssertEqual(pixelsMatch, 162, "all 162 valid PngSuite images should decode and match")
     }
+
+    /// M4: every valid PngSuite image re-encodes (as RGBA 8-bit, non-interlaced,
+    /// with the minimum-sum-of-absolute-differences filter) to a file that
+    /// decodes back to the same pixels. This is the round trip the ROADMAP's M4
+    /// requires: "every PngSuite image re-encodes to a file pypng decodes to the
+    /// same pixels" — here verified by decoding the re-encoded file and
+    /// comparing its pixels to the original decode.
+    func testReEncodeRoundTrip() throws {
+        let suite = try Conformance.loadPngSuite()
+        let fixtures = try Conformance.loadExpected()
+        var reEncoded = 0
+        var mismatched: [String] = []
+
+        for name in suite {
+            guard let fixture = fixtures[name], !(fixture["corrupt"] as? Bool ?? false) else {
+                continue
+            }
+            let bytes = try Conformance.loadPngSuiteBytes(name)
+            let img: DecodedImage
+            do {
+                img = try decodePNG(bytes)
+            } catch {
+                continue  // corrupt files are checked in testDecodeAndPixels
+            }
+            // Flatten the decoded RGBA into sample bytes and re-encode.
+            var samples = [UInt8]()
+            samples.reserveCapacity(img.rgba8.count * img.width * 4)
+            for row in img.rgba8 { samples.append(contentsOf: row) }
+            let options = EncodeOptions(filter: .minimumSumOfAbsoluteDifferences)
+            let reEncodedPNG = try encodePNG(samples: samples, width: img.width, height: img.height,
+                                             colorType: 6, bitDepth: 8, interlace: 0,
+                                             palette: nil, ancillary: [], options: options)
+            let reDecoded = try decodePNG(reEncodedPNG)
+            if reDecoded.rgba8 == img.rgba8 {
+                reEncoded += 1
+            } else {
+                mismatched.append(name)
+            }
+        }
+        if !mismatched.isEmpty {
+            XCTFail("\(mismatched.count) images did not survive the re-encode round trip, e.g. \(mismatched.prefix(5))")
+        }
+        print("[conformance] M4: \(reEncoded) images survive the re-encode round trip")
+        XCTAssertEqual(reEncoded, 162, "all 162 valid images should survive the re-encode round trip")
+    }
 }
 
 enum Conformance {

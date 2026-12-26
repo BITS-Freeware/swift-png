@@ -33,6 +33,42 @@ public enum PNGFilter: UInt8, Sendable, CaseIterable {
 ///     Paeth's "a" neighbour).
 /// - Returns: the reconstructed row.
 ///
+/// Apply `filter` to one row (§9.2): produce the filtered bytes from the
+/// original `row`, the row above `previous` (nil for the first row), and
+/// `bpp`. This is the forward direction of `unfilterRow`, used by the encoder.
+public func applyFilter(_ filter: PNGFilter, row: [UInt8], previous: [UInt8], bpp: Int) -> [UInt8] {
+    let count = row.count
+    var out = [UInt8](repeating: 0, count: count)
+    switch filter {
+    case .none:
+        for i in 0..<count { out[i] = row[i] }
+    case .sub:
+        for i in 0..<count {
+            let left = i >= bpp ? Int(row[i - bpp]) : 0
+            out[i] = UInt8(bitPattern: Int8(truncatingIfNeeded: Int(row[i]) - left))
+        }
+    case .up:
+        for i in 0..<count {
+            let up = i < previous.count ? Int(previous[i]) : 0
+            out[i] = UInt8(bitPattern: Int8(truncatingIfNeeded: Int(row[i]) - up))
+        }
+    case .average:
+        for i in 0..<count {
+            let left = i >= bpp ? Int(row[i - bpp]) : 0
+            let up = i < previous.count ? Int(previous[i]) : 0
+            out[i] = UInt8(bitPattern: Int8(truncatingIfNeeded: Int(row[i]) - (left + up) / 2))
+        }
+    case .paeth:
+        for i in 0..<count {
+            let a = i >= bpp ? Int(row[i - bpp]) : 0
+            let b = i < previous.count ? Int(previous[i]) : 0
+            let c = (i >= bpp && i < previous.count) ? Int(previous[i - bpp]) : 0
+            out[i] = UInt8(bitPattern: Int8(truncatingIfNeeded: Int(row[i]) - paethPredictor(a: a, b: b, c: c)))
+        }
+    }
+    return out
+}
+
 /// The reconstruction is per byte: for Sub and Paeth the neighbour is the
 /// byte `bpp` positions back in the current row (the pixel to the left); for
 /// Average it is the mean of the left and up bytes. The first row has no up
