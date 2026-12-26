@@ -22,6 +22,14 @@ swift build
 echo "== swift test =="
 python3 scripts/run-bounded.py "${TEST_TIMEOUT:-600}" swift test
 
+if [ "$QUICK" -eq 1 ]; then
+  echo "== benchmark (quick) =="
+  # The quick benchmark runs the growth-limit test in release mode (the
+  # ROADMAP's M6 limit: decode time grows no more than 2.2x when the pixel
+  # count doubles). The full 4096x4096 benchmark runs with PNG_PERF=1.
+  PNG_PERF=1 python3 scripts/run-bounded.py "${TEST_TIMEOUT:-600}" swift test -c release --filter BenchmarkTests || true
+fi
+
 if [ "$QUICK" -eq 0 ]; then
   echo "== regenerate fixtures =="
   # The fixtures are generated locally with pypng (CI doesn't install

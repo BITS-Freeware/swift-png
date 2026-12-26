@@ -11,6 +11,7 @@ let package = Package(
     ],
     products: [
         .library(name: "PNG", targets: ["PNG"]),
+        .executable(name: "png-fuzz", targets: ["png-fuzz"]),
     ],
     dependencies: [
         // The zlib stream implementation (ROADMAP: one dependency, pinned).
@@ -22,6 +23,11 @@ let package = Package(
             dependencies: [
                 .product(name: "Deflate", package: "swift-deflate"),
             ]
+        ),
+        .executableTarget(
+            name: "png-fuzz",
+            dependencies: ["PNG"],
+            path: "Sources/png-fuzz"
         ),
         .testTarget(
             name: "PNGTests",

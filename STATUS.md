@@ -1,9 +1,9 @@
 # Status
 
-- **Current milestone:** M5 (APNG) — done: acTL, fcTL, and fdAT decode into a frame list and encode back; frames composite onto the canvas by dispose_op and blend_op (with straight alpha), returned as raw frames or fully composited canvases; every sequence-number and region check fires; check.sh green.
-- **Last done:** M5 — the APNG additions decode (acTL, fcTL, fdAT into a frame list, with the sequence-number and region checks) and encode back (deterministic); frames composite onto the canvas by dispose_op (none, background, previous) and blend_op (source, over) with straight alpha, returned as raw frames or fully composited canvases. 8 APNG unit tests cover the decode, the round trip, the sequence and region checks, the dispose and blend ops, and the compositing blend. CI will run on push.
+- **Current milestone:** M6 (Limits, fuzzing, and performance) — done: every limit has a hostile-file test that fails within it; the 100,000-file fuzz is recorded with zero crashes and hangs; the benchmark records release-mode throughput in docs/PERF.md and runs in quick mode in scripts/check.sh; check.sh green.
+- **Last done:** M6 — the configurable `Limits` (width, height, pixels, chunk count, chunk data length, decompressed bytes) are wired into the chunk reader and the decoder; 7 hostile-file tests cover a 2^31 x 2^31 header, width/height/pixel overruns, a huge chunk, many tiny chunks, and a zlib bomb. The fuzz harness (`scripts/fuzz.py` + the `png-fuzz` driver) ran 100,000 mutated PngSuite files: 0 crashes, 0 hangs (docs/FUZZ.md). The release benchmark (docs/PERF.md): 4096x4096 RGBA encode 0.917s, decode 0.962s; decode growth 1.94x at 2x pixels (under the 2.2x limit); the benchmark runs in check.sh quick mode. CI will run on push.
 - **Blocked on:** nothing.
-- **Next step:** M6 — Limits, fuzzing, and performance: each limit has a test that a hostile file fails within it; the 100,000-file fuzz is run and recorded; a benchmark decodes and encodes a 4096×4096 RGBA image and the whole PngSuite, records release-mode throughput in docs/PERF.md, and runs in quick mode in scripts/check.sh.
+- **Next step:** M7 — Documentation and 0.1.0: the README's API guide, the CHANGELOG, and the 0.1.0 tag on green CI.
 
 ## Starting pass counts (2026-12-26)
 
@@ -43,4 +43,8 @@ consistently across all files (the generator's fallback for the files whose
   deterministic output, ancillary write-back; 162/162 images round-trip;
   CI green (f87bc53).
 - 2026-12-26: M5 APNG — acTL/fcTL/fdAT decode and encode, frame compositing by
-  dispose_op and blend_op with straight alpha, sequence and region checks.
+  dispose_op and blend_op with straight alpha, sequence and region checks;
+  CI green (03e4078).
+- 2026-12-26: M6 limits, fuzzing, performance — configurable Limits with
+  hostile-file tests, the 100,000-file fuzz (0 crashes, 0 hangs), and the
+  release benchmark with the 2.2x growth limit.

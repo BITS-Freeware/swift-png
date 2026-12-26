@@ -77,9 +77,14 @@ public struct ChunkReader {
     let bytes: [UInt8]
     /// The current byte offset.
     var position: Int = 0
+    /// The configurable limits (§4.1.1.1, §4.1: chunk count and data length).
+    let limits: Limits
+    /// The number of chunks read so far.
+    var chunkCount: Int = 0
 
-    public init(_ bytes: [UInt8]) {
+    public init(_ bytes: [UInt8], limits: Limits = .default) {
         self.bytes = bytes
+        self.limits = limits
     }
 
     /// The PNG signature check (§4.4): the input must start with the eight
@@ -99,10 +104,18 @@ public struct ChunkReader {
     /// the input ends mid-chunk and `PNGError.badCRC` when the CRC does not
     /// match (§4.1.2, §5.4).
     public mutating func readChunk() throws -> PNGChunk? {
+        // The chunk count limit (§4.1: a million tiny chunks must fail).
+        guard chunkCount < limits.maxChunks else {
+            throw PNGError.limitExceeded(limit: "chunk count", value: chunkCount, offset: position)
+        }
         // The length field (§4.1.1.1).
         guard position + 4 <= bytes.count else { return nil }
         let lengthOffset = position
         let length = readUInt32(at: lengthOffset)
+        // The chunk data length limit (§4.1.1.1: a huge chunk must fail).
+        guard Int(length) <= limits.maxChunkDataLength else {
+            throw PNGError.limitExceeded(limit: "chunk data length", value: Int(length), offset: lengthOffset)
+        }
         // The type field (§4.1.2).
         guard position + 8 <= bytes.count else {
             throw PNGError.truncatedChunk(offset: lengthOffset)
@@ -127,6 +140,7 @@ public struct ChunkReader {
             throw PNGError.badCRC(expected: storedCRC, actual: computed, offset: crcOffset)
         }
         position = crcOffset + 4
+        chunkCount += 1
         return PNGChunk(type: type, data: data, offset: lengthOffset)
     }
 

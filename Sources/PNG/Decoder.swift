@@ -43,9 +43,9 @@ public struct DecodedImage: Sendable {
 
 /// Decode a PNG file's bytes into a `DecodedImage`. Throws `PNGError` for
 /// malformed input and `DeflateError` for a corrupt zlib stream.
-public func decodePNG(_ bytes: [UInt8]) throws -> DecodedImage {
+public func decodePNG(_ bytes: [UInt8], limits: Limits = .default) throws -> DecodedImage {
     // M1: the chunk reader and the ordering check.
-    var reader = ChunkReader(bytes)
+    var reader = ChunkReader(bytes, limits: limits)
     let chunks = try reader.readAllChunks()
     try checkChunkOrder(chunks)
 
@@ -54,6 +54,18 @@ public func decodePNG(_ bytes: [UInt8]) throws -> DecodedImage {
         throw PNGError.missingIHDR(offset: nil)
     }
     let header = try ImageHeader(data: ihdrChunk.data, offset: ihdrChunk.offset)
+
+    // The geometry limits (ROADMAP M6: a 2^31 x 2^31 header must fail within
+    // the configured limit, on top of the specification's own bound).
+    guard Int(header.width) <= limits.maxWidth else {
+        throw PNGError.limitExceeded(limit: "width", value: Int(header.width), offset: ihdrChunk.offset)
+    }
+    guard Int(header.height) <= limits.maxHeight else {
+        throw PNGError.limitExceeded(limit: "height", value: Int(header.height), offset: ihdrChunk.offset)
+    }
+    guard Int(header.width) * Int(header.height) <= limits.maxPixels else {
+        throw PNGError.limitExceeded(limit: "pixels", value: Int(header.width) * Int(header.height), offset: ihdrChunk.offset)
+    }
 
     // M3: the ancillary chunks — parsed, validated for ordering and
     // uniqueness, and kept. Unknown ancillary chunks are kept as raw bytes;
@@ -78,9 +90,13 @@ public func decodePNG(_ bytes: [UInt8]) throws -> DecodedImage {
     }
 
     // The IDAT stream: concatenate every IDAT's data (§11.1), then inflate
-    // the zlib stream through swift-deflate.
+    // the zlib stream through swift-deflate. The decompressed size limit
+    // (ROADMAP M6: a zlib bomb must fail) is checked after inflation.
     let idatData = chunks.filter { $0.type == "IDAT" }.flatMap { $0.data }
     let raw = try Deflate.inflate(idatData, wrapper: .zlib)
+    guard raw.count <= limits.maxDecompressedBytes else {
+        throw PNGError.limitExceeded(limit: "decompressed bytes", value: raw.count, offset: nil)
+    }
 
     // The scanlines: each row is a filter byte plus the filtered samples.
     let bpp = bytesPerPixel(colorType: header.colorType, bitDepth: header.bitDepth)
