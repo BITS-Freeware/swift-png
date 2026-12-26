@@ -4,183 +4,24 @@ One file and reason per line. The harness fails on any failing case the list
 doesn't name, and on any listed case that passes, so the list only ever
 shrinks.
 
-M0: the library does not decode or encode anything yet, so every PngSuite
-case fails. Each file is listed with the reason "M0: no decoder yet". As
-milestones land, the files that start passing are removed here.
+M2: the decoder decodes every valid PngSuite image and its pixels match the
+fixture, so the only expected failures are the 14 `x*` corrupt images, each
+of which must fail to decode. The reason names the corruption the file's name
+describes and the check that catches it. As later milestones land (ancillary
+chunks, encoding), this list stays at the corrupt files until they are the
+only failures left, and then the encoder's round trips keep it empty.
 
-PngSuite.png M0: no decoder yet
-basi0g01.png M0: no decoder yet
-basi0g02.png M0: no decoder yet
-basi0g04.png M0: no decoder yet
-basi0g08.png M0: no decoder yet
-basi0g16.png M0: no decoder yet
-basi2c08.png M0: no decoder yet
-basi2c16.png M0: no decoder yet
-basi3p01.png M0: no decoder yet
-basi3p02.png M0: no decoder yet
-basi3p04.png M0: no decoder yet
-basi3p08.png M0: no decoder yet
-basi4a08.png M0: no decoder yet
-basi4a16.png M0: no decoder yet
-basi6a08.png M0: no decoder yet
-basi6a16.png M0: no decoder yet
-basn0g01.png M0: no decoder yet
-basn0g02.png M0: no decoder yet
-basn0g04.png M0: no decoder yet
-basn0g08.png M0: no decoder yet
-basn0g16.png M0: no decoder yet
-basn2c08.png M0: no decoder yet
-basn2c16.png M0: no decoder yet
-basn3p01.png M0: no decoder yet
-basn3p02.png M0: no decoder yet
-basn3p04.png M0: no decoder yet
-basn3p08.png M0: no decoder yet
-basn4a08.png M0: no decoder yet
-basn4a16.png M0: no decoder yet
-basn6a08.png M0: no decoder yet
-basn6a16.png M0: no decoder yet
-bgai4a08.png M0: no decoder yet
-bgai4a16.png M0: no decoder yet
-bgan6a08.png M0: no decoder yet
-bgan6a16.png M0: no decoder yet
-bgbn4a08.png M0: no decoder yet
-bggn4a16.png M0: no decoder yet
-bgwn6a08.png M0: no decoder yet
-bgyn6a16.png M0: no decoder yet
-ccwn2c08.png M0: no decoder yet
-ccwn3p08.png M0: no decoder yet
-cdfn2c08.png M0: no decoder yet
-cdhn2c08.png M0: no decoder yet
-cdsn2c08.png M0: no decoder yet
-cdun2c08.png M0: no decoder yet
-ch1n3p04.png M0: no decoder yet
-ch2n3p08.png M0: no decoder yet
-cm0n0g04.png M0: no decoder yet
-cm7n0g04.png M0: no decoder yet
-cm9n0g04.png M0: no decoder yet
-cs3n2c16.png M0: no decoder yet
-cs3n3p08.png M0: no decoder yet
-cs5n2c08.png M0: no decoder yet
-cs5n3p08.png M0: no decoder yet
-cs8n2c08.png M0: no decoder yet
-cs8n3p08.png M0: no decoder yet
-ct0n0g04.png M0: no decoder yet
-ct1n0g04.png M0: no decoder yet
-cten0g04.png M0: no decoder yet
-ctfn0g04.png M0: no decoder yet
-ctgn0g04.png M0: no decoder yet
-cthn0g04.png M0: no decoder yet
-ctjn0g04.png M0: no decoder yet
-ctzn0g04.png M0: no decoder yet
-exif2c08.png M0: no decoder yet
-f00n0g08.png M0: no decoder yet
-f00n2c08.png M0: no decoder yet
-f01n0g08.png M0: no decoder yet
-f01n2c08.png M0: no decoder yet
-f02n0g08.png M0: no decoder yet
-f02n2c08.png M0: no decoder yet
-f03n0g08.png M0: no decoder yet
-f03n2c08.png M0: no decoder yet
-f04n0g08.png M0: no decoder yet
-f04n2c08.png M0: no decoder yet
-f99n0g04.png M0: no decoder yet
-g03n0g16.png M0: no decoder yet
-g03n2c08.png M0: no decoder yet
-g03n3p04.png M0: no decoder yet
-g04n0g16.png M0: no decoder yet
-g04n2c08.png M0: no decoder yet
-g04n3p04.png M0: no decoder yet
-g05n0g16.png M0: no decoder yet
-g05n2c08.png M0: no decoder yet
-g05n3p04.png M0: no decoder yet
-g07n0g16.png M0: no decoder yet
-g07n2c08.png M0: no decoder yet
-g07n3p04.png M0: no decoder yet
-g10n0g16.png M0: no decoder yet
-g10n2c08.png M0: no decoder yet
-g10n3p04.png M0: no decoder yet
-g25n0g16.png M0: no decoder yet
-g25n2c08.png M0: no decoder yet
-g25n3p04.png M0: no decoder yet
-oi1n0g16.png M0: no decoder yet
-oi1n2c16.png M0: no decoder yet
-oi2n0g16.png M0: no decoder yet
-oi2n2c16.png M0: no decoder yet
-oi4n0g16.png M0: no decoder yet
-oi4n2c16.png M0: no decoder yet
-oi9n0g16.png M0: no decoder yet
-oi9n2c16.png M0: no decoder yet
-pp0n2c16.png M0: no decoder yet
-pp0n6a08.png M0: no decoder yet
-ps1n0g08.png M0: no decoder yet
-ps1n2c16.png M0: no decoder yet
-ps2n0g08.png M0: no decoder yet
-ps2n2c16.png M0: no decoder yet
-s01i3p01.png M0: no decoder yet
-s01n3p01.png M0: no decoder yet
-s02i3p01.png M0: no decoder yet
-s02n3p01.png M0: no decoder yet
-s03i3p01.png M0: no decoder yet
-s03n3p01.png M0: no decoder yet
-s04i3p01.png M0: no decoder yet
-s04n3p01.png M0: no decoder yet
-s05i3p02.png M0: no decoder yet
-s05n3p02.png M0: no decoder yet
-s06i3p02.png M0: no decoder yet
-s06n3p02.png M0: no decoder yet
-s07i3p02.png M0: no decoder yet
-s07n3p02.png M0: no decoder yet
-s08i3p02.png M0: no decoder yet
-s08n3p02.png M0: no decoder yet
-s09i3p02.png M0: no decoder yet
-s09n3p02.png M0: no decoder yet
-s32i3p04.png M0: no decoder yet
-s32n3p04.png M0: no decoder yet
-s33i3p04.png M0: no decoder yet
-s33n3p04.png M0: no decoder yet
-s34i3p04.png M0: no decoder yet
-s34n3p04.png M0: no decoder yet
-s35i3p04.png M0: no decoder yet
-s35n3p04.png M0: no decoder yet
-s36i3p04.png M0: no decoder yet
-s36n3p04.png M0: no decoder yet
-s37i3p04.png M0: no decoder yet
-s37n3p04.png M0: no decoder yet
-s38i3p04.png M0: no decoder yet
-s38n3p04.png M0: no decoder yet
-s39i3p04.png M0: no decoder yet
-s39n3p04.png M0: no decoder yet
-s40i3p04.png M0: no decoder yet
-s40n3p04.png M0: no decoder yet
-tbbn0g04.png M0: no decoder yet
-tbbn2c16.png M0: no decoder yet
-tbbn3p08.png M0: no decoder yet
-tbgn2c16.png M0: no decoder yet
-tbgn3p08.png M0: no decoder yet
-tbrn2c08.png M0: no decoder yet
-tbwn0g16.png M0: no decoder yet
-tbwn3p08.png M0: no decoder yet
-tbyn3p08.png M0: no decoder yet
-tm3n3p02.png M0: no decoder yet
-tp0n0g08.png M0: no decoder yet
-tp0n2c08.png M0: no decoder yet
-tp0n3p08.png M0: no decoder yet
-tp1n3p08.png M0: no decoder yet
-xc1n0g08.png M0: no decoder yet
-xc9n2c08.png M0: no decoder yet
-xcrn0g04.png M0: no decoder yet
-xcsn0g01.png M0: no decoder yet
-xd0n2c08.png M0: no decoder yet
-xd3n2c08.png M0: no decoder yet
-xd9n2c08.png M0: no decoder yet
-xdtn0g01.png M0: no decoder yet
-xhdn0g08.png M0: no decoder yet
-xlfn0g04.png M0: no decoder yet
-xs1n0g01.png M0: no decoder yet
-xs2n0g01.png M0: no decoder yet
-xs4n0g01.png M0: no decoder yet
-xs7n0g01.png M0: no decoder yet
-z00n2c08.png M0: no decoder yet
-z03n2c08.png M0: no decoder yet
-z06n2c08.png M0: no decoder yet
-z09n2c08.png M0: no decoder yet
+xc1n0g08.png corrupt: invalid colour type 1 (IHDR check, §11.2.2)
+xc9n2c08.png corrupt: invalid colour type 9 (IHDR check, §11.2.2)
+xcrn0g04.png corrupt: invalid PNG signature (§4.4)
+xcsn0g01.png corrupt: CRC-32 mismatch in IDAT (§4.1.2, §5.4)
+xd0n2c08.png corrupt: invalid bit depth 0 (IHDR check, §11.2.2)
+xd3n2c08.png corrupt: invalid bit depth 3 (IHDR check, §11.2.2)
+xd9n2c08.png corrupt: invalid bit depth 99 (IHDR check, §11.2.2)
+xdtn0g01.png corrupt: no IDAT chunks (§11.1)
+xhdn0g08.png corrupt: CRC-32 mismatch in IHDR (§4.1.2, §5.4)
+xlfn0g04.png corrupt: invalid PNG signature (§4.4)
+xs1n0g01.png corrupt: invalid PNG signature (§4.4)
+xs2n0g01.png corrupt: invalid PNG signature (§4.4)
+xs4n0g01.png corrupt: invalid PNG signature (§4.4)
+xs7n0g01.png corrupt: invalid PNG signature (§4.4)

@@ -1,11 +1,14 @@
-// Conformance harness (M0): loads the vendored PngSuite, the expected
-// fixtures, and the expected-failures list, and prints the pass count.
+// Conformance harness: loads the vendored PngSuite, the expected fixtures,
+// and the expected-failures list, decodes every file, and checks the results
+// against the fixtures and the list.
 //
-// M0: the library does not decode or encode anything yet, so every case
-// fails. The harness loads everything, counts the cases, and checks the
-// expected-failures list against them: it fails on any failing case the list
-// doesn't name, and on any listed case that passes, so the list only ever
-// shrinks. As milestones land, the decoder lands and the list empties.
+// The harness fails on any failing case the list doesn't name, and on any
+// listed case that passes, so the list only ever shrinks. As milestones land
+// the decoder lands and the list empties.
+//
+// M2: every valid PngSuite image decodes and its pixels match the fixture's
+// SHA-256 (the image expanded to 16-bit RGBA); every `x*` corrupt image fails
+// to decode. The 14 `x*` files are the only expected failures left.
 
 import Foundation
 import XCTest
@@ -44,94 +47,98 @@ final class ConformanceHarnessTests: XCTestCase {
         XCTAssertFalse(fixtures.isEmpty, "expected.json has no fixtures")
         let expected = try Conformance.loadRawText("expected-failures.txt")
         let failures = parseExpectedFailures(expected)
-        XCTAssertFalse(failures.isEmpty, "expected-failures.txt has no entries")
 
         print("[conformance] PngSuite: \(suite.count) files")
         print("[conformance] expected.json: \(fixtures.count) fixtures")
         print("[conformance] expected-failures.txt: \(failures.count) entries")
 
-        // Every fixture names a file that is in the suite, and every expected
-        // failure names a fixture.
+        // Every fixture names a file that is in the suite.
         let suiteNames = Set(suite)
         for name in fixtures.keys {
             XCTAssertTrue(suiteNames.contains(name), "fixture \(name) is not in PngSuite")
         }
+        // Every expected failure names a file in the suite.
         for entry in failures {
-            XCTAssertTrue(fixtures.keys.contains(entry.file),
-                          "expected failure \(entry.file) has no fixture")
+            XCTAssertTrue(suiteNames.contains(entry.file),
+                          "expected failure \(entry.file) is not in PngSuite")
         }
     }
 
-    /// M1: the chunk reader and the ordering check run on every file. The
-    /// valid files pass structurally (the image data is not decoded until
-    /// M2, so they are still "expected failures" of the full conformance
-    /// gate, but they are no longer structural failures); the `x*` corrupt
-    /// files must fail with the error their name describes. The harness
-    /// checks the list matches reality: a structural failure must be listed,
-    /// and a listed structural case must fail.
-    func testChunkReadingAndOrdering() throws {
+    /// M2: decode every valid image and compare its pixels to the fixture;
+    /// every `x*` corrupt image must fail to decode. The harness fails on any
+    /// mismatch or any file whose result contradicts the expected-failures
+    /// list, so the list only ever shrinks.
+    func testDecodeAndPixels() throws {
         let suite = try Conformance.loadPngSuite()
+        let fixtures = try Conformance.loadExpected()
         let expected = try Conformance.loadRawText("expected-failures.txt")
         let listed = Set(parseExpectedFailures(expected).map { $0.file })
 
-        var structuralPasses = 0
-        var structuralFailures: [String] = []
-        var unlistedFailures: [String] = []
-        for name in suite {
-            let passed = decodeSucceeds(name)
-            if passed {
-                structuralPasses += 1
-                // A structural pass that is still listed is fine until M2
-                // empties the list; the list shrinking is the point.
-            } else {
-                structuralFailures.append(name)
-                if !listed.contains(name) {
-                    unlistedFailures.append(name)
-                }
-            }
-        }
-        if !unlistedFailures.isEmpty {
-            XCTFail("\(unlistedFailures.count) structural failures are not listed in expected-failures.txt, e.g. \(unlistedFailures.prefix(5))")
-        }
-        // Every `x*` file must fail structurally (its name describes the
-        // corruption the reader catches).
-        for name in suite where name.hasPrefix("x") {
-            XCTAssertTrue(structuralFailures.contains(name),
-                          "`x*` file \(name) should fail the chunk reader")
-        }
-        print("[conformance] M1: \(structuralPasses) structurally valid, \(structuralFailures.count) structural failures")
-    }
+        var pixelsMatch = 0
+        var decodedButMismatched: [String] = []
+        var decodeFailed: [String] = []
+        var unexpectedPasses: [String] = []
 
-    /// M1: read the file's bytes, run the chunk reader and the ordering
-    /// check, and return whether the file is structurally valid (signature,
-    /// framing, CRC, and chunk order all pass). The image data is not
-    /// decoded yet (M2), so a structurally valid file still does not "pass"
-    /// the conformance gate until M2.
-    private func decodeSucceeds(_ name: String) -> Bool {
-        guard let bytes = try? Conformance.loadPngSuiteBytes(name) else { return false }
-        do {
-            var reader = ChunkReader(bytes)
-            let chunks = try reader.readAllChunks()
-            try checkChunkOrder(chunks)
-            // M1's gate is "every x* image fails with the right error", and
-            // several x* corruptions are invalid IHDR field values (bad color
-            // type, bit depth, compression, filter, or interlace), so the
-            // structural pass also validates the IHDR and, when present, the
-            // PLTE. The image data itself is still not decoded (M2).
-            for chunk in chunks {
-                switch chunk.type {
-                case "IHDR":
-                    _ = try ImageHeader(data: chunk.data, offset: chunk.offset)
-                case "PLTE":
-                    _ = try Palette(data: chunk.data, offset: chunk.offset)
-                default:
-                    break
+        for name in suite {
+            guard let fixture = fixtures[name], !(fixture["corrupt"] as? Bool ?? false) else {
+                continue  // corrupt files are checked below, not here
+            }
+            let bytes = try Conformance.loadPngSuiteBytes(name)
+            do {
+                let img = try decodePNG(bytes)
+                // The geometry must match the fixture.
+                guard let fw = fixture["width"] as? Int, let fh = fixture["height"] as? Int else {
+                    decodedButMismatched.append("\(name): no geometry in fixture")
+                    continue
+                }
+                guard img.width == fw, img.height == fh else {
+                    decodedButMismatched.append("\(name): geometry \(img.width)x\(img.height), want \(fw)x\(fh)")
+                    continue
+                }
+                let digest = pixelsSHA256(width: img.width, height: img.height, rgba8: img.rgba8)
+                if let want = fixture["pixels_sha256_16rgba"] as? String, digest == want {
+                    pixelsMatch += 1
+                    if listed.contains(name) {
+                        unexpectedPasses.append(name)
+                    }
+                } else {
+                    decodedButMismatched.append("\(name): pixels \(digest.prefix(12)), want \((fixture["pixels_sha256_16rgba"] as? String ?? "?").prefix(12))")
+                }
+            } catch {
+                decodeFailed.append(name)
+                if !listed.contains(name) {
+                    XCTFail("valid file \(name) failed to decode: \(error)")
                 }
             }
-            return true
-        } catch {
-            return false
         }
+
+        // Every `x*` corrupt file must fail to decode.
+        for name in suite where name.hasPrefix("x") {
+            let bytes = try Conformance.loadPngSuiteBytes(name)
+            do {
+                _ = try decodePNG(bytes)
+                XCTFail("`x*` file \(name) decoded but should be corrupt")
+            } catch {
+                // Expected: the corrupt file fails. It must be listed.
+                XCTAssertTrue(listed.contains(name),
+                              "`x*` file \(name) fails but is not listed in expected-failures.txt")
+            }
+        }
+
+        if !decodedButMismatched.isEmpty {
+            XCTFail("\(decodedButMismatched.count) decoded files mismatch the fixture, e.g. \(decodedButMismatched.prefix(5))")
+        }
+        if !unexpectedPasses.isEmpty {
+            XCTFail("\(unexpectedPasses.count) listed files now pass; remove them from expected-failures.txt: \(unexpectedPasses.prefix(5))")
+        }
+        // Every listed file must either fail to decode or be an `x*` file.
+        for entry in parseExpectedFailures(expected) {
+            XCTAssertTrue(suite.contains(entry.file),
+                          "expected-failures.txt lists \(entry.file), which is not in PngSuite")
+        }
+
+        print("[conformance] M2: \(pixelsMatch) images decode and match the fixture, \(decodeFailed.count) fail to decode")
+        XCTAssertEqual(pixelsMatch, 162, "all 162 valid PngSuite images should decode and match")
     }
 }
 

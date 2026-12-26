@@ -137,24 +137,30 @@ def rgba8_rows(reader, path, width, height, info):
             greyscale = False
             samples = 3
         rgba = bytearray()
+        # 16-bit samples rescale to 8 bits the way pypng's asRGBA8 does:
+        # round(v * 255 / 65535). (The fallback exists only for the files
+        # whose asRGBA8 path trips a Python-version bug; it must agree with
+        # asRGBA8 so the fixture is consistent across all files.)
+        def to8(v):
+            return v if bitdepth == 8 else int(round(v * 255.0 / 65535.0))
         if greyscale:
             if alpha:
                 for i in range(0, len(row), 2):
-                    g = row[i] if bitdepth == 8 else row[i] >> 8
-                    a = row[i + 1] if bitdepth == 8 else row[i + 1] >> 8
+                    g = to8(row[i])
+                    a = to8(row[i + 1])
                     rgba.extend((g, g, g, a))
             else:
                 for v in row:
-                    g = v if bitdepth == 8 else v >> 8
+                    g = to8(v)
                     rgba.extend((g, g, g, 255))
         else:
             if alpha:
                 for i in range(0, len(row), 4):
-                    ch = [row[i + k] if bitdepth == 8 else row[i + k] >> 8 for k in range(4)]
+                    ch = [to8(row[i + k]) for k in range(4)]
                     rgba.extend(bytes(ch))
             else:
                 for i in range(0, len(row), samples):
-                    ch = [row[i + k] if bitdepth == 8 else row[i + k] >> 8 for k in range(samples)]
+                    ch = [to8(row[i + k]) for k in range(samples)]
                     rgba.extend((ch[0], ch[1], ch[2], 255))
         out.append(bytes(rgba))
     return out
