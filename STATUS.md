@@ -1,9 +1,9 @@
 # Status
 
-- **Current milestone:** M6 (Limits, fuzzing, and performance) — done: every limit has a hostile-file test that fails within it; the 100,000-file fuzz is recorded with zero crashes and hangs; the benchmark records release-mode throughput in docs/PERF.md and runs in quick mode in scripts/check.sh; check.sh green.
-- **Last done:** M6 — the configurable `Limits` (width, height, pixels, chunk count, chunk data length, decompressed bytes) are wired into the chunk reader and the decoder; 7 hostile-file tests cover a 2^31 x 2^31 header, width/height/pixel overruns, a huge chunk, many tiny chunks, and a zlib bomb. The fuzz harness (`scripts/fuzz.py` + the `png-fuzz` driver) ran 100,000 mutated PngSuite files: 0 crashes, 0 hangs (docs/FUZZ.md). The release benchmark (docs/PERF.md): 4096x4096 RGBA encode 0.917s, decode 0.962s; decode growth 1.94x at 2x pixels (under the 2.2x limit); the benchmark runs in check.sh quick mode. CI will run on push.
+- **Current milestone:** M7 (Documentation and 0.1.0) — done: the README's API guide with its examples verified by ReadmeExampleTests, CHANGELOG.md, and the v0.1.0 tag on a CI-green commit (6f6d7ab); expected-failures.txt is empty; check.sh green. All milestones M0–M7 are complete.
+- **Last done:** M7 — the README's API guide (decoding, encoding, APNG, errors) with every example verified against the real API by five tests; CHANGELOG.md for 0.1.0; the v0.1.0 tag pushed on a CI-green commit.
 - **Blocked on:** nothing.
-- **Next step:** M7 — Documentation and 0.1.0: the README API guide (with its examples verified by ReadmeExampleTests), CHANGELOG.md, and the v0.1.0 tag on green CI; then "Move to BITS-Freeware" under Needs the Maintainer.
+- **Next step:** none in this repository — the ROADMAP is complete. "Move to BITS-Freeware" is listed under Needs the Maintainer.
 
 ## Starting pass counts (2026-12-26)
 
@@ -25,7 +25,8 @@ consistently across all files (the generator's fallback for the files whose
 
 ## Needs the Maintainer
 
-- Nothing yet.
+- Move to BITS-Freeware: the ROADMAP's last step is transferring the repository
+  to the BITS-Freeware organization, which needs a person with access to do it.
 
 ## Log
 
@@ -47,4 +48,7 @@ consistently across all files (the generator's fallback for the files whose
   CI green (03e4078).
 - 2026-12-26: M6 limits, fuzzing, performance — configurable Limits with
   hostile-file tests, the 100,000-file fuzz (0 crashes, 0 hangs), and the
-  release benchmark with the 2.2x growth limit.
+  release benchmark with the 2.2x growth limit; CI green (cc7744c).
+- 2026-12-26: M7 documentation and 0.1.0 — the README API guide (examples
+  verified by tests), CHANGELOG, and the v0.1.0 tag on a CI-green commit
+  (6f6d7ab). The ROADMAP is complete.
