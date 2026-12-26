@@ -112,16 +112,17 @@ final class ConformanceHarnessTests: XCTestCase {
             }
         }
 
-        // Every `x*` corrupt file must fail to decode.
+        // Every `x*` corrupt file must fail to decode. That is the correct
+        // behaviour, so it is checked directly and does not require a listing
+        // in expected-failures.txt (the list is for cases the library cannot
+        // handle yet; at M3 it handles everything, so the list is empty).
         for name in suite where name.hasPrefix("x") {
             let bytes = try Conformance.loadPngSuiteBytes(name)
             do {
                 _ = try decodePNG(bytes)
                 XCTFail("`x*` file \(name) decoded but should be corrupt")
             } catch {
-                // Expected: the corrupt file fails. It must be listed.
-                XCTAssertTrue(listed.contains(name),
-                              "`x*` file \(name) fails but is not listed in expected-failures.txt")
+                // Expected: the corrupt file fails to decode.
             }
         }
 

@@ -4,24 +4,10 @@ One file and reason per line. The harness fails on any failing case the list
 doesn't name, and on any listed case that passes, so the list only ever
 shrinks.
 
-M2: the decoder decodes every valid PngSuite image and its pixels match the
-fixture, so the only expected failures are the 14 `x*` corrupt images, each
-of which must fail to decode. The reason names the corruption the file's name
-describes and the check that catches it. As later milestones land (ancillary
-chunks, encoding), this list stays at the corrupt files until they are the
-only failures left, and then the encoder's round trips keep it empty.
-
-xc1n0g08.png corrupt: invalid colour type 1 (IHDR check, §11.2.2)
-xc9n2c08.png corrupt: invalid colour type 9 (IHDR check, §11.2.2)
-xcrn0g04.png corrupt: invalid PNG signature (§4.4)
-xcsn0g01.png corrupt: CRC-32 mismatch in IDAT (§4.1.2, §5.4)
-xd0n2c08.png corrupt: invalid bit depth 0 (IHDR check, §11.2.2)
-xd3n2c08.png corrupt: invalid bit depth 3 (IHDR check, §11.2.2)
-xd9n2c08.png corrupt: invalid bit depth 99 (IHDR check, §11.2.2)
-xdtn0g01.png corrupt: no IDAT chunks (§11.1)
-xhdn0g08.png corrupt: CRC-32 mismatch in IHDR (§4.1.2, §5.4)
-xlfn0g04.png corrupt: invalid PNG signature (§4.4)
-xs1n0g01.png corrupt: invalid PNG signature (§4.4)
-xs2n0g01.png corrupt: invalid PNG signature (§4.4)
-xs4n0g01.png corrupt: invalid PNG signature (§4.4)
-xs7n0g01.png corrupt: invalid PNG signature (§4.4)
+M3: the library decodes every valid PngSuite image and its pixels match the
+fixture, parses and keeps every ancillary chunk, and rejects every corrupt
+image — so nothing is expected to fail any more, and this list is empty. The
+14 `x*` corrupt images are not listed here: the harness checks directly that
+each one fails to decode (that is the correct behaviour, not an expected
+failure). A future regression that makes a valid file fail, or lets a corrupt
+file decode, fails the harness through its own checks, not through this list.

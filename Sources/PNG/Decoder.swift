@@ -22,15 +22,22 @@ public struct DecodedImage: Sendable {
     /// (16-bit images are downscaled to 8-bit here; the 16-bit path is
     /// `decodedImage16`.)
     public let rgba8: [[UInt8]]
+    /// The ancillary chunks, in file order, parsed and validated (M3). Each
+    /// carries its raw bytes and, when the library knows the type, its parsed
+    /// value; unknown ancillary chunks carry their raw bytes with a nil parsed
+    /// value.
+    public let ancillaryChunks: [AncillaryChunk]
 
     public init(width: Int, height: Int, colorType: UInt8, bitDepth: UInt8,
-                interlace: UInt8, rgba8: [[UInt8]]) {
+                interlace: UInt8, rgba8: [[UInt8]],
+                ancillaryChunks: [AncillaryChunk] = []) {
         self.width = width
         self.height = height
         self.colorType = colorType
         self.bitDepth = bitDepth
         self.interlace = interlace
         self.rgba8 = rgba8
+        self.ancillaryChunks = ancillaryChunks
     }
 }
 
@@ -47,6 +54,11 @@ public func decodePNG(_ bytes: [UInt8]) throws -> DecodedImage {
         throw PNGError.missingIHDR(offset: nil)
     }
     let header = try ImageHeader(data: ihdrChunk.data, offset: ihdrChunk.offset)
+
+    // M3: the ancillary chunks — parsed, validated for ordering and
+    // uniqueness, and kept. Unknown ancillary chunks are kept as raw bytes;
+    // unknown critical chunks are an error (checkChunkOrder rejects them).
+    let ancillary = try parseAndValidateAncillary(chunks, header: header)
 
     // The PLTE, when the color type is indexed.
     var palette: [Palette.Entry]? = nil
@@ -141,7 +153,81 @@ public func decodePNG(_ bytes: [UInt8]) throws -> DecodedImage {
     let rgba8 = try expandToRGBA8(grid: grid, header: header, palette: palette, trns: trns)
     return DecodedImage(width: Int(header.width), height: Int(header.height),
                         colorType: header.colorType, bitDepth: header.bitDepth,
-                        interlace: header.interlaceMethod, rgba8: rgba8)
+                        interlace: header.interlaceMethod, rgba8: rgba8,
+                        ancillaryChunks: ancillary)
+}
+
+/// The ancillary chunk types the specification defines (§11.3 and §11.5), and
+/// the critical chunk types (§4.5.3): a chunk whose first type byte is
+/// uppercase is critical, lowercase is ancillary.
+let knownCriticalChunks: Set<String> = ["IHDR", "PLTE", "IDAT", "IEND"]
+
+/// Parse the ancillary chunks and validate their ordering and uniqueness
+/// rules (M3). Returns them in file order. Throws `PNGError` for a duplicate
+/// of a unique chunk or an ordering violation; unknown ancillary chunks are
+/// kept with a nil parsed value, and unknown critical chunks are rejected by
+/// `checkChunkOrder` before this runs.
+func parseAndValidateAncillary(_ chunks: [PNGChunk], header: ImageHeader) throws -> [AncillaryChunk] {
+    // The chunks that may appear at most once (§11.3.2: each of these is
+    // unique in a valid file).
+    let uniqueChunks: Set<String> = [
+        "bKGD", "cHRM", "cICP", "gAMA", "hIST", "iCCP", "mDCv", "cLLi",
+        "pHYs", "sBIT", "sRGB", "tRNS", "acTL", "fcTL",
+    ]
+    // The chunks that must precede the first IDAT (§11.3.2: the palette and
+    // colour chunks come before the image data). The text chunks (tEXt, iTXt,
+    // zTXt), eXIf, and the newer cICP/mDCv/cLLi may appear anywhere after the
+    // IHDR, so they are not restricted here.
+    let beforeIDAT: Set<String> = [
+        "bKGD", "cHRM", "gAMA", "hIST", "iCCP", "pHYs", "sBIT", "sPLT", "sRGB", "tIME",
+    ]
+    var seen = Set<String>()
+    var idatSeen = false
+    var result: [AncillaryChunk] = []
+    for chunk in chunks {
+        // Critical chunks are handled by checkChunkOrder; skip them here.
+        if knownCriticalChunks.contains(chunk.type) {
+            if chunk.type == "IDAT" { idatSeen = true }
+            continue
+        }
+        // tRNS is critical-adjacent (it is ancillary but special); handle it
+        // as an ancillary chunk that must be unique and precede IDAT.
+        if chunk.type == "tRNS" {
+            guard !seen.contains("tRNS") else {
+                throw PNGError.chunkOrder(rule: "tRNS appears more than once", offset: chunk.offset)
+            }
+            guard !idatSeen else {
+                throw PNGError.chunkOrder(rule: "tRNS follows IDAT", offset: chunk.offset)
+            }
+            seen.insert("tRNS")
+            result.append(AncillaryChunk(type: "tRNS", data: chunk.data,
+                                         parsed: nil, offset: chunk.offset))
+            continue
+        }
+        // Unknown critical chunks are an error (§5.6); checkChunkOrder already
+        // rejected them, but guard here too.
+        if isCriticalChunkType(chunk.type) {
+            throw PNGError.unknownCriticalChunk(type: chunk.type, offset: chunk.offset)
+        }
+        // Uniqueness.
+        if uniqueChunks.contains(chunk.type) {
+            guard !seen.contains(chunk.type) else {
+                throw PNGError.chunkOrder(rule: "\(chunk.type) appears more than once", offset: chunk.offset)
+            }
+            seen.insert(chunk.type)
+        }
+        // Ordering: the colour and text chunks precede the first IDAT.
+        if beforeIDAT.contains(chunk.type) {
+            guard !idatSeen else {
+                throw PNGError.chunkOrder(rule: "\(chunk.type) follows IDAT", offset: chunk.offset)
+            }
+        }
+        let parsed = parseAncillaryChunk(chunk.type, data: chunk.data,
+                                         colorType: header.colorType, bitDepth: header.bitDepth)
+        result.append(AncillaryChunk(type: chunk.type, data: chunk.data,
+                                     parsed: parsed, offset: chunk.offset))
+    }
+    return result
 }
 
 /// The number of samples per pixel of a color type (§11.2.2).

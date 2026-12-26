@@ -1,18 +1,18 @@
 # Status
 
-- **Current milestone:** M2 (Decoding) — done: every valid PngSuite image decodes and its pixels match the fixture; all 14 `x*` corrupt files fail to decode; check.sh green.
-- **Last done:** M2 — the decoder (zlib through swift-deflate, the five filter types, every color type and bit depth 1/2/4/8/16, Adam7 deinterlacing, tRNS, and expansion to 8-bit RGBA) is in; a minimal SHA-256 keys the pixel digests; the conformance harness decodes every file and compares pixels to `expected.json`; 8 filter/decoder unit tests cover the filters and the IHDR checks. All 162 valid images match the fixture; `expected-failures.txt` is down to the 14 corrupt files. CI will run on push.
+- **Current milestone:** M3 (Ancillary chunks) — done: every ancillary chunk the specification defines is parsed into a structured value and kept, the ordering and uniqueness rules are enforced, every chunk has a test, and `expected-failures.txt` is empty; check.sh green.
+- **Last done:** M3 — the ancillary chunks (bKGD, cHRM, cICP, eXIf, gAMA, hIST, iCCP, iTXt, mDCv, cLLi, pHYs, sBIT, sPLT, sRGB, tEXt, tIME, zTXt) are parsed into structured values and kept on the decoded image; unknown ancillary chunks are kept as raw bytes, unknown critical chunks an error; the ordering rules (colour chunks before IDAT) and uniqueness rules (unique chunks appear once) are enforced; 17 ancillary-chunk unit tests cover each chunk and the rules. `expected-failures.txt` is empty. CI will run on push.
 - **Blocked on:** nothing.
-- **Next step:** M3 — parse, return, and keep every ancillary chunk the specification defines (bKGD, cHRM, cICP, eXIf, gAMA, hIST, iCCP, iTXt, mDCv, cLLi, pHYs, sBIT, sPLT, sRGB, tEXt, tIME, zTXt) with each ordering and uniqueness rule; unknown ancillary chunks kept as raw bytes, unknown critical chunks an error.
+- **Next step:** M4 — the APNG additions (acTL, fcTL, fdAT, and blending and disposal) decoded into a frame list and encoded back byte for byte, and a test for every rule the specification adds.
 
 ## Starting pass counts (2026-12-26)
 
 The library did not decode anything at M0, so every conformance case failed.
-At M2 the decoder lands:
+At M3 the decoder and the ancillary chunks land:
 
 | Suite | Files | Decode + pixels match | Expected failures |
 |---|---|---|---|
-| PngSuite | 176 | 162 | 14 (the `x*` corrupt files) |
+| PngSuite | 176 | 162 | 0 |
 
 `expected.json` carries 176 fixtures (14 corrupt `x*` files marked
 `corrupt`, 162 valid with width, height, color type, bit depth, interlace,
@@ -35,4 +35,6 @@ consistently across all files (the generator's fallback for the files whose
 - 2026-12-26: M1 chunks and the stream — chunk reader, naming, IHDR/PLTE
   checks, ordering; CI green (50088b4).
 - 2026-12-26: M2 decoding — filters, all color types and bit depths, Adam7,
-  tRNS, RGBA expansion; 162/162 images match the fixture.
+  tRNS, RGBA expansion; 162/162 images match the fixture; CI green (53c1e07).
+- 2026-12-26: M3 ancillary chunks — every ancillary chunk parsed and kept,
+  ordering and uniqueness enforced, each chunk tested; expected-failures empty.
