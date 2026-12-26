@@ -3,7 +3,7 @@
 - **Current milestone:** M6 (Limits, fuzzing, and performance) — done: every limit has a hostile-file test that fails within it; the 100,000-file fuzz is recorded with zero crashes and hangs; the benchmark records release-mode throughput in docs/PERF.md and runs in quick mode in scripts/check.sh; check.sh green.
 - **Last done:** M6 — the configurable `Limits` (width, height, pixels, chunk count, chunk data length, decompressed bytes) are wired into the chunk reader and the decoder; 7 hostile-file tests cover a 2^31 x 2^31 header, width/height/pixel overruns, a huge chunk, many tiny chunks, and a zlib bomb. The fuzz harness (`scripts/fuzz.py` + the `png-fuzz` driver) ran 100,000 mutated PngSuite files: 0 crashes, 0 hangs (docs/FUZZ.md). The release benchmark (docs/PERF.md): 4096x4096 RGBA encode 0.917s, decode 0.962s; decode growth 1.94x at 2x pixels (under the 2.2x limit); the benchmark runs in check.sh quick mode. CI will run on push.
 - **Blocked on:** nothing.
-- **Next step:** M7 — Documentation and 0.1.0: the README's API guide, the CHANGELOG, and the 0.1.0 tag on green CI.
+- **Next step:** M7 — Documentation and 0.1.0: the README API guide (with its examples verified by ReadmeExampleTests), CHANGELOG.md, and the v0.1.0 tag on green CI; then "Move to BITS-Freeware" under Needs the Maintainer.
 
 ## Starting pass counts (2026-12-26)
 
