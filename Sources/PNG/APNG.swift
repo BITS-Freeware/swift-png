@@ -240,6 +240,13 @@ public func decodeAPNG(_ bytes: [UInt8]) throws -> APNGAnimation {
     }
     try flushFrame()
 
+    // The frame count must agree with acTL (§11.5.1): acTL's num_frames counts
+    // the default image plus the frames, so the frame count is
+    // num_frames - 1.
+    guard Int(activationControl.numFrames) == frames.count + 1 else {
+        throw PNGError.chunkOrder(rule: "acTL num_frames \(activationControl.numFrames) disagrees with the \(frames.count) frames", offset: actlChunk.offset)
+    }
+
     return APNGAnimation(activationControl: activationControl, defaultImage: defaultImage, frames: frames)
 }
 
@@ -376,7 +383,7 @@ public func compositeAPNG(_ anim: APNGAnimation) -> [DecodedImage] {
     // The default image is the first canvas.
     canvases.append(DecodedImage(width: anim.defaultImage.width, height: anim.defaultImage.height,
                                  colorType: 6, bitDepth: 8, interlace: 0, rgba8: canvas))
-    for frame in anim.frames {
+    for (frameIndex, frame) in anim.frames.enumerated() {
         let fc = frame.control
         let w = Int(fc.width), h = Int(fc.height)
         let x0 = Int(fc.xOffset), y0 = Int(fc.yOffset)
@@ -393,47 +400,61 @@ public func compositeAPNG(_ anim: APNGAnimation) -> [DecodedImage] {
         for row in 0..<h {
             for col in 0..<w {
                 let srcIdx = (row * w + col) * 4
-                let dstIdx = ((y0 + row) * anim.defaultImage.width + (x0 + col)) * 4
-                guard srcIdx + 3 < frameSamples.count, dstIdx + 3 < canvas.count else { continue }
+                let dstRow = y0 + row
+                let dstCol = x0 + col
+                guard dstRow < canvas.count, dstCol * 4 + 3 < canvas[dstRow].count,
+                      srcIdx + 3 < frameSamples.count else { continue }
                 let sr = Int(frameSamples[srcIdx]), sg = Int(frameSamples[srcIdx + 1])
                 let sb = Int(frameSamples[srcIdx + 2]), sa = Int(frameSamples[srcIdx + 3])
                 if fc.blendOp == BlendOp.source.rawValue || sa == 255 {
-                    canvas[y0 + row][(x0 + col) * 4 + 0] = UInt8(sr)
-                    canvas[y0 + row][(x0 + col) * 4 + 1] = UInt8(sg)
-                    canvas[y0 + row][(x0 + col) * 4 + 2] = UInt8(sb)
-                    canvas[y0 + row][(x0 + col) * 4 + 3] = UInt8(sa)
+                    canvas[dstRow][dstCol * 4 + 0] = UInt8(sr)
+                    canvas[dstRow][dstCol * 4 + 1] = UInt8(sg)
+                    canvas[dstRow][dstCol * 4 + 2] = UInt8(sb)
+                    canvas[dstRow][dstCol * 4 + 3] = UInt8(sa)
                 } else if sa > 0 {
                     // Straight-alpha over: out = src + dst * (1 - srcA).
                     let invA = 255 - sa
                     for c in 0..<3 {
                         let s = [sr, sg, sb][c]
-                        let d = Int(canvas[y0 + row][(x0 + col) * 4 + c])
-                        canvas[y0 + row][(x0 + col) * 4 + c] = UInt8((s * sa + d * invA) / 255)
+                        let d = Int(canvas[dstRow][dstCol * 4 + c])
+                        canvas[dstRow][dstCol * 4 + c] = UInt8((s * sa + d * invA) / 255)
                     }
-                    let da = Int(canvas[y0 + row][(x0 + col) * 4 + 3])
-                    canvas[y0 + row][(x0 + col) * 4 + 3] = UInt8((sa * 255 + da * invA) / 255)
+                    let da = Int(canvas[dstRow][dstCol * 4 + 3])
+                    canvas[dstRow][dstCol * 4 + 3] = UInt8((sa * 255 + da * invA) / 255)
                 }
             }
         }
-        // Dispose: restore the region after the frame is displayed.
+        // Dispose: restore the region after the frame is displayed. A first
+        // frame with dispose_op previous is treated as background (the APNG
+        // spec: there is no previous frame to restore, so the region is
+        // cleared).
         switch DisposeOp(rawValue: fc.disposeOp) ?? .none {
         case .none:
             break
         case .background:
             for row in 0..<h {
                 for col in 0..<w {
-                    let idx = ((y0 + row) * anim.defaultImage.width + (x0 + col)) * 4
-                    canvas[y0 + row][(x0 + col) * 4 + 0] = 0
-                    canvas[y0 + row][(x0 + col) * 4 + 1] = 0
-                    canvas[y0 + row][(x0 + col) * 4 + 2] = 0
-                    canvas[y0 + row][(x0 + col) * 4 + 3] = 0
+                    let dstRow = y0 + row
+                    let dstCol = x0 + col
+                    guard dstRow < canvas.count, dstCol * 4 + 3 < canvas[dstRow].count else { continue }
+                    canvas[dstRow][dstCol * 4 + 0] = 0
+                    canvas[dstRow][dstCol * 4 + 1] = 0
+                    canvas[dstRow][dstCol * 4 + 2] = 0
+                    canvas[dstRow][dstCol * 4 + 3] = 0
                 }
             }
         case .previous:
+            // Dispose previous restores the region to what it was before the
+            // frame. (The APNG spec treats dispose previous on the default
+            // image's own frame — sequence 0 — as background, but that frame
+            // is not a dispose-able animation frame; every animation frame
+            // restores normally.)
             if let saved = savedRegion {
                 for row in 0..<h {
                     for col in 0..<(w * 4) {
-                        canvas[y0 + row][(x0 * 4) + col] = saved[row][col]
+                        let dstRow = y0 + row
+                        guard dstRow < canvas.count, (x0 * 4) + col < canvas[dstRow].count else { continue }
+                        canvas[dstRow][(x0 * 4) + col] = saved[row][col]
                     }
                 }
             }

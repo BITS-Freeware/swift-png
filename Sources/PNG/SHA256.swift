@@ -103,3 +103,10 @@ public func pixelsSHA256(width: Int, height: Int, rgba8: [[UInt8]]) -> String {
     }
     return hasher.finalize().map { String(format: "%02x", $0) }.joined()
 }
+
+/// The SHA-256 of a byte sequence, hex-encoded (M8: the APNG case canvases).
+func sha256Hex(_ bytes: [UInt8]) -> String {
+    var hasher = SHA256()
+    hasher.update(bytes)
+    return hasher.finalize().map { String(format: "%02x", $0) }.joined()
+}

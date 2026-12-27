@@ -1,0 +1,58 @@
+{
+  "cases": {
+    "bad-sequence-order": {
+      "error": "sequence",
+      "file": "bad-sequence-order.png"
+    },
+    "default-image-not-part-of-animation": {
+      "canvas_height": 4,
+      "canvas_width": 4,
+      "canvases_sha256": [
+        "0e942539076b88f1eb7cdd418e88b38698a3ad4cb6ab407da97bf171af41489d"
+      ],
+      "file": "default-image-not-part-of-animation.png"
+    },
+    "dispose-background-blend-source": {
+      "canvas_height": 4,
+      "canvas_width": 4,
+      "canvases_sha256": [
+        "96db3b6fbba347a12561cced8a7f9d1d6e2ac81ffd9f20752fd35f67eb9d4139"
+      ],
+      "file": "dispose-background-blend-source.png"
+    },
+    "dispose-none-blend-over": {
+      "canvas_height": 4,
+      "canvas_width": 4,
+      "canvases_sha256": [
+        "3c6afedb603d70c92f94a55a7d1164a9b7fbe0ab3e69a3f229a5ee78182bf393"
+      ],
+      "file": "dispose-none-blend-over.png"
+    },
+    "dispose-previous-blend-over": {
+      "canvas_height": 4,
+      "canvas_width": 4,
+      "canvases_sha256": [
+        "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7"
+      ],
+      "file": "dispose-previous-blend-over.png"
+    },
+    "first-frame-dispose-previous": {
+      "canvas_height": 4,
+      "canvas_width": 4,
+      "canvases_sha256": [
+        "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7"
+      ],
+      "file": "first-frame-dispose-previous.png"
+    },
+    "frame-count-mismatch": {
+      "error": "frame-count",
+      "file": "frame-count-mismatch.png"
+    },
+    "region-past-canvas": {
+      "error": "region",
+      "file": "region-past-canvas.png"
+    }
+  },
+  "decision": "docs/decisions/0002-apng-cases.md",
+  "generated_by": "scripts/make-apng-cases.py"
+}

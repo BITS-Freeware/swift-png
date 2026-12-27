@@ -46,9 +46,11 @@ let package = Package(
             path: "Tests/Conformance",
             resources: [
                 .copy("PngSuite"),
+                .copy("ApngCases"),
                 .copy("expected.json"),
                 .copy("expected-failures.txt"),
                 .copy("reencode.json"),
+                .copy("apng-cases.json"),
                 .copy("SOURCE.md"),
             ]
         ),
