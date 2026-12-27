@@ -20,6 +20,14 @@ struct ExpectedFailure {
     var reason: String
 }
 
+/// What one `x*` PngSuite file must fail with: the specification section, a
+/// substring of the rule, and the byte offset of the problem (M8 step 1).
+struct CorruptExpectation {
+    var section: String
+    var ruleContains: String
+    var offset: Int
+}
+
 /// The expected-failures list, parsed: one `<file> <reason>` per line; `#`
 /// comments and blank lines are skipped.
 func parseExpectedFailures(_ text: String) -> [ExpectedFailure] {
@@ -112,18 +120,56 @@ final class ConformanceHarnessTests: XCTestCase {
             }
         }
 
-        // Every `x*` corrupt file must fail to decode. That is the correct
-        // behaviour, so it is checked directly and does not require a listing
-        // in expected-failures.txt (the list is for cases the library cannot
-        // handle yet; at M3 it handles everything, so the list is empty).
-        for name in suite where name.hasPrefix("x") {
+        // Every `x*` corrupt file must fail to decode, and it must fail for
+        // the reason its name gives (PngSuite's own page names each corruption).
+        // The table maps each file to the rule, the specification section, and
+        // the byte offset of the problem; a file that fails for any other
+        // reason fails the test.
+        let corruptExpectations: [String: CorruptExpectation] = [
+            // xs1, xs2, xs4, xs7: a byte of the signature changed.
+            "xs1n0g01.png": CorruptExpectation(section: "4.4", ruleContains: "does not start with the PNG signature", offset: 0),
+            "xs2n0g01.png": CorruptExpectation(section: "4.4", ruleContains: "does not start with the PNG signature", offset: 1),
+            "xs4n0g01.png": CorruptExpectation(section: "4.4", ruleContains: "does not start with the PNG signature", offset: 3),
+            "xs7n0g01.png": CorruptExpectation(section: "4.4", ruleContains: "does not start with the PNG signature", offset: 6),
+            // xcrn0g04: CR bytes added (the signature no longer matches at 5).
+            "xcrn0g04.png": CorruptExpectation(section: "4.4", ruleContains: "does not start with the PNG signature", offset: 5),
+            // xlfn0g04: LF bytes added (the signature no longer matches at 4).
+            "xlfn0g04.png": CorruptExpectation(section: "4.4", ruleContains: "does not start with the PNG signature", offset: 4),
+            // xc1n0g08, xc9n2c08: an invalid color type in the IHDR.
+            "xc1n0g08.png": CorruptExpectation(section: "11.2", ruleContains: "color type is 1", offset: 8),
+            "xc9n2c08.png": CorruptExpectation(section: "11.2", ruleContains: "color type is 9", offset: 8),
+            // xd0n2c08, xd3n2c08, xd9n2c08: an invalid bit depth in the IHDR.
+            "xd0n2c08.png": CorruptExpectation(section: "11.2", ruleContains: "bit depth is 0", offset: 8),
+            "xd3n2c08.png": CorruptExpectation(section: "11.2", ruleContains: "bit depth is 3", offset: 8),
+            "xd9n2c08.png": CorruptExpectation(section: "11.2", ruleContains: "bit depth is 99", offset: 8),
+            // xdtn0g01: no IDAT chunks.
+            "xdtn0g01.png": CorruptExpectation(section: "4.1.3", ruleContains: "no IDAT", offset: 0),
+            // xhdn0g08: the IHDR's CRC is wrong.
+            "xhdn0g08.png": CorruptExpectation(section: "4.1.2", ruleContains: "CRC-32 mismatch", offset: 29),
+            // xcsn0g01: an IDAT chunk's CRC is wrong.
+            "xcsn0g01.png": CorruptExpectation(section: "4.1.2", ruleContains: "CRC-32 mismatch", offset: 148),
+        ]
+        for (name, expected) in corruptExpectations.sorted(by: { $0.key < $1.key }) {
+            XCTAssertTrue(suite.contains(name), "the corrupt table names \(name), which is not in PngSuite")
             let bytes = try Conformance.loadPngSuiteBytes(name)
             do {
                 _ = try decodePNG(bytes)
                 XCTFail("`x*` file \(name) decoded but should be corrupt")
+            } catch let error as PNGError {
+                XCTAssertEqual(error.section, expected.section,
+                               "\(name): wrong section, got \"\(error.description)\"")
+                XCTAssertTrue(error.rule.contains(expected.ruleContains),
+                              "\(name): wrong rule, got \"\(error.description)\", want it to contain \"\(expected.ruleContains)\"")
+                XCTAssertEqual(error.offset, expected.offset,
+                               "\(name): wrong offset, got \"\(error.description)\"")
             } catch {
-                // Expected: the corrupt file fails to decode.
+                XCTFail("\(name): failed with a non-PNGError: \(error)")
             }
+        }
+        // Every `x*` file in the suite must be in the table.
+        for name in suite where name.hasPrefix("x") {
+            XCTAssertTrue(corruptExpectations.keys.contains(name),
+                          "`x*` file \(name) is not in the corrupt table")
         }
 
         if !decodedButMismatched.isEmpty {
