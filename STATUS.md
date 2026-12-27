@@ -3,7 +3,7 @@
 - **Current milestone:** M9 (Fix APNG compositing, 0.1.2) — done: disposal happens after each frame is shown, the canvas starts transparent black with the default image drawn only when it is part of the animation, a first frame with dispose previous is treated as background, straight-alpha over uses the canvas alpha with the docs/SPEC.md rounding, and the cases were rebuilt with three-frame dispose cases, missing and repeated sequence numbers, and specification-written compositing; all 12 APNG cases pass; check.sh green; CHANGELOG has a 0.1.2 entry.
 - **Last done:** M9 — compositeAPNG and the cases share none of the 0.1.1 mistakes: each recorded canvas shows the frame before its dispose runs; the canvas starts transparent black; the default image is composited only when an fcTL precedes the first IDAT; a first frame with dispose previous is background; straight-alpha over uses the canvas alpha. testCompositeExactPixels and the rebuilt cases verify it.
 - **Blocked on:** nothing.
-- **Next step:** none — the ROADMAP is complete. "Move to BITS-Freeware" is listed under Needs the Maintainer.
+- **Next step:** none. The library is released as `v0.1.2` and lives at BITS-Freeware/swift-png.
 
 ## Starting pass counts (2026-12-26)
 
@@ -25,8 +25,7 @@ consistently across all files (the generator's fallback for the files whose
 
 ## Needs the Maintainer
 
-- Move to BITS-Freeware (after M9 and `v0.1.2`): the ROADMAP's last step is transferring the repository
-  to the BITS-Freeware organization, which needs a person with access to do it.
+- Nothing.
 
 ## Log
 
@@ -52,3 +51,4 @@ consistently across all files (the generator's fallback for the files whose
 - 2026-12-26: M7 documentation and 0.1.0 — the README API guide (examples
   verified by tests), CHANGELOG, and the v0.1.0 tag on a CI-green commit
   (6f6d7ab). The ROADMAP is complete.
+- 2026-12-27: moved to BITS-Freeware/swift-png.
