@@ -1,9 +1,9 @@
 # Status
 
-- **Current milestone:** M7 (Documentation and 0.1.0) — done: the README's API guide with its examples verified by ReadmeExampleTests, CHANGELOG.md, and the v0.1.0 tag on a CI-green commit (6f6d7ab); expected-failures.txt is empty; check.sh green. All milestones M0–M7 are complete.
+- **Current milestone:** M8 (Close the gaps, 0.1.1), added after a review of 0.1.0.
 - **Last done:** M7 — the README's API guide (decoding, encoding, APNG, errors) with every example verified against the real API by five tests; CHANGELOG.md for 0.1.0; the v0.1.0 tag pushed on a CI-green commit.
 - **Blocked on:** nothing.
-- **Next step:** none in this repository — the ROADMAP is complete. "Move to BITS-Freeware" is listed under Needs the Maintainer.
+- **Next step:** M8 step 1: map each `x*` PngSuite file to the rule its name gives and assert the error.
 
 ## Starting pass counts (2026-12-26)
 
@@ -25,7 +25,7 @@ consistently across all files (the generator's fallback for the files whose
 
 ## Needs the Maintainer
 
-- Move to BITS-Freeware: the ROADMAP's last step is transferring the repository
+- Move to BITS-Freeware (after M8 and `v0.1.1`): the ROADMAP's last step is transferring the repository
   to the BITS-Freeware organization, which needs a person with access to do it.
 
 ## Log
