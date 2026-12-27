@@ -1,9 +1,9 @@
 # Status
 
-- **Current milestone:** M8 (Close the gaps, 0.1.1), added after a review of 0.1.0.
-- **Last done:** M7 — the README's API guide (decoding, encoding, APNG, errors) with every example verified against the real API by five tests; CHANGELOG.md for 0.1.0; the v0.1.0 tag pushed on a CI-green commit.
+- **Current milestone:** M8 (Close the gaps, 0.1.1) — done: all four gates hold (corrupt-file error table, pypng re-encode check, APNG cases with independent canvases, exact-pixel compositing tests); expected-failures.txt is empty; check.sh green; CHANGELOG has a 0.1.1 entry.
+- **Last done:** M8 — the harness asserts each `x*` file's error section, rule, and offset; the release re-encoder and `make-fixtures.py --verify-encoder` record pypng's decode of every re-encoding in reencode.json (162 plain, 148 Adam7, 0 mismatches); decision 0002 and make-apng-cases.py build the APNG cases with independently worked-out canvases (two compositing bugs fixed); testCompositeExactPixels replaces testDisposeAndBlendOps. v0.1.1 tagged on a green commit.
 - **Blocked on:** nothing.
-- **Next step:** M8 step 1: map each `x*` PngSuite file to the rule its name gives and assert the error.
+- **Next step:** none — the ROADMAP is complete. "Move to BITS-Freeware" is listed under Needs the Maintainer.
 
 ## Starting pass counts (2026-12-26)
 

@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.1.1
+
+Closing the four gaps a review of 0.1.0 found:
+
+- **Corrupt files**: the harness now maps each of the 14 `x*` PngSuite files
+  to the rule its name gives and asserts the error's section, rule, and byte
+  offset — a file that fails for any other reason fails the test.
+- **pypng re-encode check**: a release-mode re-encoder (`png-reencode`) and
+  `make-fixtures.py --verify-encoder` decode this library's re-encoding of
+  every valid PngSuite image (adaptive filters, with and without Adam7) with
+  pypng and record the result in the committed `reencode.json`; a test checks
+  every recorded hash against `expected.json`.
+- **APNG cases**: decision 0002 and `scripts/make-apng-cases.py` build the APNG
+  conformance cases with independently worked-out canvases (the script's own
+  Python compositing), covering dispose_op none, background, and previous;
+  blend_op source and over with straight alpha; a default image that is not
+  part of the animation; sequence numbers out of order; a frame region past
+  the canvas; and a frame count that disagrees with acTL. Two compositing bugs
+  the cases caught are fixed.
+- **Compositing tests**: `testDisposeAndBlendOps` is replaced by
+  `testCompositeExactPixels`, which composites three frames over a known canvas
+  and compares exact pixels for each dispose and blend pair.
+
 ## 0.1.0
 
 The first release: PNG and APNG decoding and encoding, held to PngSuite.

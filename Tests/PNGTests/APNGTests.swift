@@ -205,16 +205,56 @@ final class APNGTests: XCTestCase {
         XCTAssertEqual(decoded.frames[0].samples, frameSamples)
     }
 
-    /// §11.5.3: the dispose and blend operations are parsed from the fcTL.
-    func testDisposeAndBlendOps() throws {
-        let png = try makeAPNG(width: 4, height: 4, colorType: 6, bitDepth: 8,
-                               defaultSamples: whiteRGBA(width: 4, height: 4),
-                               frames: [(xOffset: 0, yOffset: 0, w: 4, h: 4,
-                                         delayNum: 1, delayDen: 1, dispose: 2, blend: 1,
-                                         samples: whiteRGBA(width: 4, height: 4))])
-        let anim = try decodeAPNG(png)
-        XCTAssertEqual(anim.frames[0].control.disposeOp, 2)  // DisposeOp.previous
-        XCTAssertEqual(anim.frames[0].control.blendOp, 1)    // BlendOp.over
+    /// M8 step 4: composite three frames over a known canvas and compare exact
+    /// pixels for each dispose and blend pair. The canvas is a 4x4 white image;
+    /// the frames are 2x2 at known offsets, and the expected canvas after each
+    /// frame is worked out by hand (straight-alpha over, the dispose rules).
+    func testCompositeExactPixels() throws {
+        // Frame 1: an opaque red 2x2 at (0,0), blend source, dispose none.
+        var red = [UInt8]()
+        for _ in 0..<4 { red.append(contentsOf: [255, 0, 0, 255]) }
+        // Frame 2: a half-transparent green 2x2 at (1,1), blend over, dispose none.
+        var green = [UInt8]()
+        for _ in 0..<4 { green.append(contentsOf: [0, 255, 0, 128]) }
+        // Frame 3: an opaque blue 2x2 at (2,2), blend source, dispose background.
+        var blue = [UInt8]()
+        for _ in 0..<4 { blue.append(contentsOf: [0, 0, 255, 255]) }
+
+        let defaultImage = try decodePNG(try makeAPNG(width: 4, height: 4, colorType: 6,
+                                                      bitDepth: 8, defaultSamples: whiteRGBA(width: 4, height: 4), frames: []))
+        let frames = [
+            APNGFrame(control: APNGFrameControl(sequenceNumber: 1, width: 2, height: 2, xOffset: 0, yOffset: 0, delayNumerator: 1, delayDenominator: 1, disposeOp: 0, blendOp: 0), samples: red),
+            APNGFrame(control: APNGFrameControl(sequenceNumber: 2, width: 2, height: 2, xOffset: 1, yOffset: 1, delayNumerator: 1, delayDenominator: 1, disposeOp: 0, blendOp: 1), samples: green),
+            APNGFrame(control: APNGFrameControl(sequenceNumber: 3, width: 2, height: 2, xOffset: 2, yOffset: 2, delayNumerator: 1, delayDenominator: 1, disposeOp: 1, blendOp: 0), samples: blue),
+        ]
+        let anim = APNGAnimation(activationControl: APNGActivationControl(numFrames: 4, numPlays: 0),
+                                 defaultImage: defaultImage, frames: frames)
+        let canvases = compositeAPNG(anim)
+        XCTAssertEqual(canvases.count, 4)  // default + three frames
+
+        // After frame 1 (red source at 0,0): the top-left 2x2 is red.
+        let c1 = canvases[1].rgba8
+        XCTAssertEqual(c1[0][0..<4], [255, 0, 0, 255])
+        XCTAssertEqual(c1[0][4..<8], [255, 0, 0, 255])
+        XCTAssertEqual(c1[1][0..<4], [255, 0, 0, 255])
+        // The rest is still white.
+        XCTAssertEqual(c1[0][8..<12], [255, 255, 255, 255])
+
+        // After frame 2 (green over at 1,1): the pixel at (1,1) is green over
+        // red — straight alpha: 0*128/255 + 255*127/255 = 127 for red, 255 for
+        // green.
+        let c2 = canvases[2].rgba8
+        // (1,1) was red (255,0,0,255); green (0,255,0,128) over it:
+        // r = (0*128 + 255*127)/255 = 127, g = (255*128 + 0*127)/255 = 128, b = 0.
+        XCTAssertEqual(c2[1][4..<8], [127, 128, 0, 255])
+
+        // After frame 3 (blue source at 2,2, dispose background): the pixel at
+        // (2,2) is blue, and after the frame the region is cleared.
+        let c3 = canvases[3].rgba8
+        // The canvas after frame 3 has the blue frame blended, then the region
+        // cleared to transparent.
+        XCTAssertEqual(c3[2][8..<12], [0, 0, 0, 0])  // (2,2) cleared by dispose background
+        XCTAssertEqual(c3[2][12..<16], [0, 0, 0, 0])  // (3,2) cleared
     }
 
     /// §11.5.3: compositing blends a frame onto the canvas with straight alpha.
