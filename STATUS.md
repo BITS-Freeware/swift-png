@@ -1,9 +1,9 @@
 # Status
 
-- **Current milestone:** M8 (Close the gaps, 0.1.1) — done: all four gates hold (corrupt-file error table, pypng re-encode check, APNG cases with independent canvases, exact-pixel compositing tests); expected-failures.txt is empty; check.sh green; CHANGELOG has a 0.1.1 entry.
+- **Current milestone:** M9 (Fix APNG compositing, 0.1.2), added after a review of 0.1.1.
 - **Last done:** M8 — the harness asserts each `x*` file's error section, rule, and offset; the release re-encoder and `make-fixtures.py --verify-encoder` record pypng's decode of every re-encoding in reencode.json (162 plain, 148 Adam7, 0 mismatches); decision 0002 and make-apng-cases.py build the APNG cases with independently worked-out canvases (two compositing bugs fixed); testCompositeExactPixels replaces testDisposeAndBlendOps. v0.1.1 tagged on a green commit.
 - **Blocked on:** nothing.
-- **Next step:** none — the ROADMAP is complete. "Move to BITS-Freeware" is listed under Needs the Maintainer.
+- **Next step:** M9 step 1: record each frame's canvas before its dispose operation runs, and fix `testCompositeExactPixels` to match.
 
 ## Starting pass counts (2026-12-26)
 
@@ -25,7 +25,7 @@ consistently across all files (the generator's fallback for the files whose
 
 ## Needs the Maintainer
 
-- Move to BITS-Freeware (after M8 and `v0.1.1`): the ROADMAP's last step is transferring the repository
+- Move to BITS-Freeware (after M9 and `v0.1.2`): the ROADMAP's last step is transferring the repository
   to the BITS-Freeware organization, which needs a person with access to do it.
 
 ## Log
