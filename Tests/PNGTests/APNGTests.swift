@@ -97,7 +97,8 @@ final class APNGTests: XCTestCase {
     }
 
     /// §11.5.1: a valid APNG decodes into an animation with the right frame
-    /// count and the default image.
+    /// count and the default image. The helper emits the default image's fcTL,
+    /// so the default image is frame 0 and part of the animation.
     func testDecodeAPNG() throws {
         let png = try makeAPNG(width: 4, height: 4, colorType: 6, bitDepth: 8,
                                defaultSamples: whiteRGBA(width: 4, height: 4),
@@ -107,10 +108,14 @@ final class APNGTests: XCTestCase {
         XCTAssertEqual(anim.activationControl.numPlays, 0)
         XCTAssertEqual(anim.defaultImage.width, 4)
         XCTAssertEqual(anim.defaultImage.height, 4)
-        XCTAssertEqual(anim.frames.count, 0)
+        XCTAssertEqual(anim.defaultImageIsFrame, true)
+        // The default image is frame 0.
+        XCTAssertEqual(anim.frames.count, 1)
+        XCTAssertEqual(anim.frames[0].control.sequenceNumber, 0)
     }
 
-    /// §11.5.2: a frame's region and delay are parsed from its fcTL.
+    /// §11.5.2: a frame's region and delay are parsed from its fcTL. The
+    /// helper's default image is frame 0; the red frame is frame 1.
     func testFrameRegionAndDelay() throws {
         var frameSamples = whiteRGBA(width: 2, height: 2)
         // Paint the frame red.
@@ -123,8 +128,9 @@ final class APNGTests: XCTestCase {
                                          delayNum: 25, delayDen: 100, dispose: 1, blend: 0,
                                          samples: frameSamples)])
         let anim = try decodeAPNG(png)
-        XCTAssertEqual(anim.frames.count, 1)
-        let fc = anim.frames[0].control
+        // Frame 0 is the default image; the red frame is frame 1.
+        XCTAssertEqual(anim.frames.count, 2)
+        let fc = anim.frames[1].control
         XCTAssertEqual(fc.xOffset, 1)
         XCTAssertEqual(fc.yOffset, 1)
         XCTAssertEqual(fc.width, 2)
@@ -189,26 +195,31 @@ final class APNGTests: XCTestCase {
         let anim = APNGAnimation(activationControl: APNGActivationControl(numFrames: 2, numPlays: 0),
                                  defaultImage: try decodePNG(try makeAPNG(width: 4, height: 4, colorType: 6,
                                                                           bitDepth: 8, defaultSamples: whiteRGBA(width: 4, height: 4), frames: [])),
-                                 frames: [frame])
+                                 defaultImageIsFrame: true, frames: [frame])
         let png = try encodeAPNG(defaultImage: anim.defaultImage, frames: anim.frames,
-                                 activationControl: anim.activationControl, options: EncodeOptions())
+                                 activationControl: anim.activationControl,
+                                 defaultImageIsFrame: true, options: EncodeOptions())
         let decoded = try decodeAPNG(png)
         XCTAssertEqual(decoded.activationControl.numFrames, 2)
-        XCTAssertEqual(decoded.frames.count, 1)
-        XCTAssertEqual(decoded.frames[0].control.xOffset, 1)
-        XCTAssertEqual(decoded.frames[0].control.yOffset, 1)
-        XCTAssertEqual(decoded.frames[0].control.width, 2)
-        XCTAssertEqual(decoded.frames[0].control.height, 2)
-        XCTAssertEqual(decoded.frames[0].control.delayNumerator, 25)
-        XCTAssertEqual(decoded.frames[0].control.disposeOp, 1)
+        XCTAssertEqual(decoded.defaultImageIsFrame, true)
+        // The default image is frame 0; the red frame is frame 1.
+        XCTAssertEqual(decoded.frames.count, 2)
+        XCTAssertEqual(decoded.frames[1].control.xOffset, 1)
+        XCTAssertEqual(decoded.frames[1].control.yOffset, 1)
+        XCTAssertEqual(decoded.frames[1].control.width, 2)
+        XCTAssertEqual(decoded.frames[1].control.height, 2)
+        XCTAssertEqual(decoded.frames[1].control.delayNumerator, 25)
+        XCTAssertEqual(decoded.frames[1].control.disposeOp, 1)
         // The frame's samples survive the round trip.
-        XCTAssertEqual(decoded.frames[0].samples, frameSamples)
+        XCTAssertEqual(decoded.frames[1].samples, frameSamples)
     }
 
-    /// M8 step 4: composite three frames over a known canvas and compare exact
-    /// pixels for each dispose and blend pair. The canvas is a 4x4 white image;
-    /// the frames are 2x2 at known offsets, and the expected canvas after each
-    /// frame is worked out by hand (straight-alpha over, the dispose rules).
+    /// M9: composite three frames over a known canvas and compare exact pixels
+    /// for each dispose and blend pair. The canvas starts as transparent black
+    /// (the default image is not part of the animation here); each recorded
+    /// canvas shows the frame during its delay, before its dispose operation
+    /// runs. The expected pixels are worked out by hand from the rules in
+    /// docs/SPEC.md.
     func testCompositeExactPixels() throws {
         // Frame 1: an opaque red 2x2 at (0,0), blend source, dispose none.
         var red = [UInt8]()
@@ -223,57 +234,66 @@ final class APNGTests: XCTestCase {
         let defaultImage = try decodePNG(try makeAPNG(width: 4, height: 4, colorType: 6,
                                                       bitDepth: 8, defaultSamples: whiteRGBA(width: 4, height: 4), frames: []))
         let frames = [
-            APNGFrame(control: APNGFrameControl(sequenceNumber: 1, width: 2, height: 2, xOffset: 0, yOffset: 0, delayNumerator: 1, delayDenominator: 1, disposeOp: 0, blendOp: 0), samples: red),
-            APNGFrame(control: APNGFrameControl(sequenceNumber: 2, width: 2, height: 2, xOffset: 1, yOffset: 1, delayNumerator: 1, delayDenominator: 1, disposeOp: 0, blendOp: 1), samples: green),
-            APNGFrame(control: APNGFrameControl(sequenceNumber: 3, width: 2, height: 2, xOffset: 2, yOffset: 2, delayNumerator: 1, delayDenominator: 1, disposeOp: 1, blendOp: 0), samples: blue),
+            APNGFrame(control: APNGFrameControl(sequenceNumber: 0, width: 2, height: 2, xOffset: 0, yOffset: 0, delayNumerator: 1, delayDenominator: 1, disposeOp: 0, blendOp: 0), samples: red),
+            APNGFrame(control: APNGFrameControl(sequenceNumber: 1, width: 2, height: 2, xOffset: 1, yOffset: 1, delayNumerator: 1, delayDenominator: 1, disposeOp: 0, blendOp: 1), samples: green),
+            APNGFrame(control: APNGFrameControl(sequenceNumber: 2, width: 2, height: 2, xOffset: 2, yOffset: 2, delayNumerator: 1, delayDenominator: 1, disposeOp: 1, blendOp: 0), samples: blue),
         ]
-        let anim = APNGAnimation(activationControl: APNGActivationControl(numFrames: 4, numPlays: 0),
-                                 defaultImage: defaultImage, frames: frames)
+        let anim = APNGAnimation(activationControl: APNGActivationControl(numFrames: 3, numPlays: 0),
+                                 defaultImage: defaultImage, defaultImageIsFrame: false, frames: frames)
         let canvases = compositeAPNG(anim)
-        XCTAssertEqual(canvases.count, 4)  // default + three frames
+        XCTAssertEqual(canvases.count, 3)  // one canvas per frame
 
-        // After frame 1 (red source at 0,0): the top-left 2x2 is red.
-        let c1 = canvases[1].rgba8
+        // Canvas 1 (red source at 0,0): the top-left 2x2 is red; the rest is
+        // transparent black (the canvas started transparent, the default image
+        // is not drawn).
+        let c1 = canvases[0].rgba8
         XCTAssertEqual(c1[0][0..<4], [255, 0, 0, 255])
         XCTAssertEqual(c1[0][4..<8], [255, 0, 0, 255])
         XCTAssertEqual(c1[1][0..<4], [255, 0, 0, 255])
-        // The rest is still white.
-        XCTAssertEqual(c1[0][8..<12], [255, 255, 255, 255])
+        XCTAssertEqual(c1[0][8..<12], [0, 0, 0, 0])
 
-        // After frame 2 (green over at 1,1): the pixel at (1,1) is green over
-        // red — straight alpha: 0*128/255 + 255*127/255 = 127 for red, 255 for
-        // green.
-        let c2 = canvases[2].rgba8
-        // (1,1) was red (255,0,0,255); green (0,255,0,128) over it:
-        // r = (0*128 + 255*127)/255 = 127, g = (255*128 + 0*127)/255 = 128, b = 0.
+        // Canvas 2 (green over at 1,1): the pixel at (1,1) was red
+        // (255,0,0,255); green (0,255,0,128) over it with straight alpha:
+        // ao = 128 + (255 * 127)/255 rounded = 255; r = (0*128*255 + 255*255*127)/(255*255)
+        // rounded = 127, g = 128, b = 0.
+        let c2 = canvases[1].rgba8
         XCTAssertEqual(c2[1][4..<8], [127, 128, 0, 255])
 
-        // After frame 3 (blue source at 2,2, dispose background): the pixel at
-        // (2,2) is blue, and after the frame the region is cleared.
-        let c3 = canvases[3].rgba8
-        // The canvas after frame 3 has the blue frame blended, then the region
-        // cleared to transparent.
-        XCTAssertEqual(c3[2][8..<12], [0, 0, 0, 0])  // (2,2) cleared by dispose background
-        XCTAssertEqual(c3[2][12..<16], [0, 0, 0, 0])  // (3,2) cleared
+        // Canvas 3 (blue source at 2,2, dispose background): the recorded
+        // canvas shows the frame BEFORE its dispose runs, so (2,2) and (3,3)
+        // are blue; the dispose clears them only for the next frame.
+        let c3 = canvases[2].rgba8
+        XCTAssertEqual(c3[2][8..<12], [0, 0, 255, 255])  // (2,2) blue, shown
+        XCTAssertEqual(c3[3][12..<16], [0, 0, 255, 255])  // (3,3) blue, shown
     }
 
     /// §11.5.3: compositing blends a frame onto the canvas with straight alpha.
-    /// A half-transparent red frame over a white canvas yields a pink canvas.
+    /// A half-transparent red frame over a white canvas (the default image is
+    /// part of the animation, so it is the first frame) yields a pink canvas.
     func testCompositeBlend() throws {
-        // A 2x2 frame, half-transparent red, at (0,0) on a 4x4 white canvas.
+        // A 2x2 frame, half-transparent red, at (0,0).
         var frameSamples = [UInt8]()
         for _ in 0..<4 { frameSamples.append(contentsOf: [255, 0, 0, 128]) }
-        let frame = APNGFrame(control: APNGFrameControl(sequenceNumber: 1, width: 2, height: 2,
-                                                        xOffset: 0, yOffset: 0, delayNumerator: 1,
-                                                        delayDenominator: 1, disposeOp: 0, blendOp: 1),
-                              samples: frameSamples)
+        let whiteSamples = whiteRGBA(width: 4, height: 4)
+        // The default image (white) is frame 0, part of the animation; the red
+        // frame is frame 1.
+        let defaultFrame = APNGFrame(control: APNGFrameControl(sequenceNumber: 0, width: 4, height: 4,
+                                                               xOffset: 0, yOffset: 0, delayNumerator: 1,
+                                                               delayDenominator: 1, disposeOp: 0, blendOp: 0),
+                                     samples: whiteSamples)
+        let redFrame = APNGFrame(control: APNGFrameControl(sequenceNumber: 1, width: 2, height: 2,
+                                                           xOffset: 0, yOffset: 0, delayNumerator: 1,
+                                                           delayDenominator: 1, disposeOp: 0, blendOp: 1),
+                                 samples: frameSamples)
         let defaultImage = try decodePNG(try makeAPNG(width: 4, height: 4, colorType: 6,
-                                                      bitDepth: 8, defaultSamples: whiteRGBA(width: 4, height: 4), frames: []))
+                                                      bitDepth: 8, defaultSamples: whiteSamples, frames: []))
         let anim = APNGAnimation(activationControl: APNGActivationControl(numFrames: 2, numPlays: 0),
-                                 defaultImage: defaultImage, frames: [frame])
+                                 defaultImage: defaultImage, defaultImageIsFrame: true,
+                                 frames: [defaultFrame, redFrame])
         let canvases = compositeAPNG(anim)
-        XCTAssertEqual(canvases.count, 2)  // the default canvas + one frame canvas
-        // The blended pixel at (0,0): red over white with alpha 128.
+        XCTAssertEqual(canvases.count, 2)  // one canvas per frame
+        // The blended pixel at (0,0) in the second canvas: red over white with
+        // alpha 128.
         let px = canvases[1].rgba8[0][0..<4]
         XCTAssertEqual(px[0], 255)  // red stays
         XCTAssertLessThan(px[1], 255)  // green drops (white's green blended down)

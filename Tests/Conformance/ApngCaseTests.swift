@@ -46,12 +46,12 @@ final class ApngCaseTests: XCTestCase {
             let bytes = try loadCaseBytes(file)
             let anim = try decodeAPNG(bytes)
             let canvases = compositeAPNG(anim)
-            // compositeAPNG returns the default canvas first, then one canvas
-            // per frame; the canvas after frame i is canvases[i + 1].
-            XCTAssertEqual(canvases.count, hashes.count + 1,
-                           "\(name): \(canvases.count) canvases, want \(hashes.count) + the default")
+            // compositeAPNG returns one canvas per frame, each showing the
+            // frame during its delay (before its dispose runs).
+            XCTAssertEqual(canvases.count, hashes.count,
+                           "\(name): \(canvases.count) canvases, want \(hashes.count)")
             for (i, hash) in hashes.enumerated() {
-                let canvas = canvases[i + 1]
+                let canvas = canvases[i]
                 // The script records the SHA-256 of the plain 8-bit RGBA
                 // canvas (decision 0002), so hash it the same way here.
                 let digest = sha256Hex(canvas.rgba8.flatMap { $0 })
@@ -61,8 +61,8 @@ final class ApngCaseTests: XCTestCase {
             }
             checked += 1
         }
-        print("[conformance] M8 APNG: \(checked) composite cases match the recorded canvases")
-        XCTAssertGreaterThanOrEqual(checked, 5, "the composite cases must all be checked")
+        print("[conformance] M9 APNG: \(checked) composite cases match the recorded canvases")
+        XCTAssertGreaterThanOrEqual(checked, 7, "the composite cases must all be checked")
     }
 
     /// The error cases: each must fail to decode.

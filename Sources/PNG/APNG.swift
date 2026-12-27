@@ -71,16 +71,21 @@ public struct APNGFrame: Sendable {
 }
 
 /// A decoded APNG animation: the activation control, the default image's
-/// geometry and color, and the frames.
+/// geometry and color, and the frames. `defaultImageIsFrame` is true when an
+/// fcTL comes before the first IDAT: the default image is then the animation's
+/// first frame and is composited like any frame, with its own dispose and
+/// blend operations; when it is false the default image is never drawn (M9).
 public struct APNGAnimation: Sendable {
     public let activationControl: APNGActivationControl
     public let defaultImage: DecodedImage
+    public let defaultImageIsFrame: Bool
     public let frames: [APNGFrame]
 
     public init(activationControl: APNGActivationControl, defaultImage: DecodedImage,
-                frames: [APNGFrame]) {
+                defaultImageIsFrame: Bool = false, frames: [APNGFrame]) {
         self.activationControl = activationControl
         self.defaultImage = defaultImage
+        self.defaultImageIsFrame = defaultImageIsFrame
         self.frames = frames
     }
 }
@@ -176,19 +181,31 @@ public func decodeAPNG(_ bytes: [UInt8]) throws -> APNGAnimation {
     // frame, the IDAT data). The sequence numbers must increase by one (§11.5.4).
     var frames: [APNGFrame] = []
     var expectedSequence: UInt32 = 0
-    var fctlIndex = 0
-    let fcTLs = chunks.filter { $0.type == "fcTL" }
-    let fdATs = chunks.filter { $0.type == "fdAT" }
+    
+    
+
+    // The default image is part of the animation when an fcTL comes before the
+    // first IDAT (M9): its fcTL (sequence 0) governs the default image, which
+    // is then composited like any frame.
+    let firstIDATOffset = chunks.first(where: { $0.type == "IDAT" })?.offset ?? Int.max
+    let defaultImageIsFrame = chunks.contains { $0.type == "fcTL" && $0.offset < firstIDATOffset }
 
     // Pair each fcTL with the fdAT chunks that follow it, up to the next fcTL.
-    var chunkIndex = 0
     var currentFC: APNGFrameControl? = nil
     var fdATData = [UInt8]()
     func flushFrame() throws {
         guard let fc = currentFC else { return }
         // The default image's fcTL (sequence 0) is followed by IDAT, not
-        // fdAT, so its fdATData is empty: it is not a frame, skip it.
-        guard !fdATData.isEmpty else {
+        // fdAT, so its fdATData is empty: when the default image is part of
+        // the animation it becomes a frame here, from the default image's
+        // samples; otherwise it is skipped.
+        if fdATData.isEmpty {
+            guard defaultImageIsFrame, fc.sequenceNumber == 0 else {
+                currentFC = nil
+                return
+            }
+            let samples = defaultImage.rgba8.flatMap { $0 }
+            frames.append(APNGFrame(control: fc, samples: samples))
             currentFC = nil
             return
         }
@@ -240,14 +257,16 @@ public func decodeAPNG(_ bytes: [UInt8]) throws -> APNGAnimation {
     }
     try flushFrame()
 
-    // The frame count must agree with acTL (§11.5.1): acTL's num_frames counts
-    // the default image plus the frames, so the frame count is
-    // num_frames - 1.
-    guard Int(activationControl.numFrames) == frames.count + 1 else {
+    // The frame count must agree with acTL (§11.5.1): acTL's num_frames
+    // counts every frame, including the default image's when it is part of
+    // the animation.
+    let expectedFrameCount = Int(activationControl.numFrames)
+    guard expectedFrameCount == frames.count else {
         throw PNGError.chunkOrder(rule: "acTL num_frames \(activationControl.numFrames) disagrees with the \(frames.count) frames", offset: actlChunk.offset)
     }
 
-    return APNGAnimation(activationControl: activationControl, defaultImage: defaultImage, frames: frames)
+    return APNGAnimation(activationControl: activationControl, defaultImage: defaultImage,
+                         defaultImageIsFrame: defaultImageIsFrame, frames: frames)
 }
 
 /// Decode raw (inflated) scanline data into a `DecodedImage`, reusing the
@@ -308,12 +327,19 @@ func decodeImageFromRaw(_ raw: [UInt8], header: ImageHeader,
 /// Encode an APNG animation: the default image in IDAT and each frame in
 /// fdAT, preceded by its fcTL, with the acTL chunk. The chunks are written in
 /// the specification's order (§11.5.1, §11.5.2). The output is deterministic.
+///
+/// When `defaultImageIsFrame` is true, the default image is the animation's
+/// first frame: its fcTL (sequence 0) comes before the IDAT and it is
+/// composited like any frame. When it is false, the default image is not part
+/// of the animation and is never drawn; the frames' sequence numbers start at
+/// 0.
 public func encodeAPNG(defaultImage: DecodedImage, frames: [APNGFrame],
                        activationControl: APNGActivationControl,
+                       defaultImageIsFrame: Bool = false,
                        options: EncodeOptions) throws -> [UInt8] {
     var out = [UInt8]()
     func chunk(_ type: String, _ data: [UInt8]) {
-        var length = UInt32(data.count)
+        let length = UInt32(data.count)
         out.append(UInt8((length >> 24) & 0xFF)); out.append(UInt8((length >> 16) & 0xFF))
         out.append(UInt8((length >> 8) & 0xFF)); out.append(UInt8(length & 0xFF))
         out.append(contentsOf: Array(type.utf8))
@@ -335,19 +361,25 @@ public func encodeAPNG(defaultImage: DecodedImage, frames: [APNGFrame],
     chunk("IHDR", ihdr)
     // acTL.
     chunk("acTL", u32(activationControl.numFrames) + u32(activationControl.numPlays))
-    // The default image: fcTL (sequence 0) then IDAT.
-    var fc0 = u32(0) + u32(UInt32(defaultImage.width)) + u32(UInt32(defaultImage.height))
-        + u32(0) + u32(0) + u16(0) + u16(0) + [0, 0]
-    chunk("fcTL", fc0)
+    // The default image: when it is part of the animation its fcTL (sequence 0)
+    // comes before the IDAT; otherwise there is no fcTL for it.
+    if defaultImageIsFrame {
+        let fc0 = u32(0) + u32(UInt32(defaultImage.width)) + u32(UInt32(defaultImage.height))
+            + u32(0) + u32(0) + u16(0) + u16(0) + [0, 0]
+        chunk("fcTL", fc0)
+    }
     let defaultSamples = defaultImage.rgba8.flatMap { $0 }
     let idatData = try encodeFiltered(defaultSamples, width: defaultImage.width,
                                       colorType: 6, bitDepth: 8, options: options)
     chunk("IDAT", idatData)
-    // Each frame: fcTL (sequence n) then fdAT (sequence n).
+    // Each frame: fcTL (sequence n) then fdAT (sequence n). The sequence
+    // numbers start at 0 when the default image is not part of the animation
+    // and at 1 when it is (its frame is sequence 0).
+    let baseSequence: UInt32 = defaultImageIsFrame ? 1 : 0
     for (i, frame) in frames.enumerated() {
-        let seq = UInt32(i + 1)
+        let seq = baseSequence + UInt32(i)
         let fc = frame.control
-        var fcData = u32(seq) + u32(fc.width) + u32(fc.height) + u32(fc.xOffset) + u32(fc.yOffset)
+        let fcData = u32(seq) + u32(fc.width) + u32(fc.height) + u32(fc.xOffset) + u32(fc.yOffset)
             + u16(fc.delayNumerator) + u16(fc.delayDenominator) + [fc.disposeOp, fc.blendOp]
         chunk("fcTL", fcData)
         let fdPayload = try encodeFiltered(frame.samples, width: Int(fc.width),
@@ -367,36 +399,59 @@ func encodeFiltered(_ samples: [UInt8], width: Int, colorType: UInt8, bitDepth: 
     return try Deflate.deflate(filtered, level: Int(options.zlibLevel), wrapper: .zlib)
 }
 
-// MARK: - APNG compositing (M5)
+// MARK: - APNG compositing (M5, fixed in M9)
 
-/// Composite an APNG animation's frames onto a canvas, returning the fully
-/// composited canvases (one per frame) and the raw frames. The canvas starts
-/// as the default image; each frame is blended onto it by its blend_op
-/// (source replaces, over blends with straight alpha), and after the frame is
-/// displayed its region is restored by its dispose_op (none leaves it,
-/// background clears it to the background, previous restores the canvas before
-/// the frame). Straight alpha (§11.5.3): the blend uses the frame's alpha
-/// channel directly.
+/// Composite an APNG animation's frames onto a canvas, returning the canvas
+/// shown during each frame's delay (one per frame).
+///
+/// The rules (M9, from the APNG specification, in this library's own words):
+///
+/// - The output buffer starts as fully transparent black at the start of each
+///   play. The default image is the animation's first frame only when an fcTL
+///   comes before the first IDAT (`defaultImageIsFrame`); then it is composited
+///   like any frame, with its own dispose and blend operations. When it is not
+///   part of the animation it is never drawn.
+/// - A frame is rendered (blended onto the canvas by its blend_op), shown for
+///   its delay — that is the canvas recorded for it — and only then disposed,
+///   before the next frame is rendered. So each recorded canvas shows the
+///   frame, before its dispose operation runs.
+/// - blend_op `source` replaces the canvas in the frame's region; blend_op
+///   `over` blends with straight alpha, where the output alpha is
+///   `as + ad * (1 - as)` and each color is
+///   `(Cs * as + Cd * ad * (1 - as)) / ao` (zero when `ao` is zero), rounded to
+///   nearest (docs/SPEC.md).
+/// - dispose_op `none` leaves the canvas; `background` clears the frame's
+///   region to transparent black; `previous` restores the region to the canvas
+///   as it was before the frame. A first frame with dispose_op `previous` is
+///   treated as `background` (there is no previous frame to restore).
 public func compositeAPNG(_ anim: APNGAnimation) -> [DecodedImage] {
-    var canvas = anim.defaultImage.rgba8
+    let width = anim.defaultImage.width
+    let height = anim.defaultImage.height
+    // The canvas starts as fully transparent black (M9).
+    var canvas = [[UInt8]](repeating: [UInt8](repeating: 0, count: width * 4), count: height)
     var canvases: [DecodedImage] = []
-    // The default image is the first canvas.
-    canvases.append(DecodedImage(width: anim.defaultImage.width, height: anim.defaultImage.height,
-                                 colorType: 6, bitDepth: 8, interlace: 0, rgba8: canvas))
-    for (frameIndex, frame) in anim.frames.enumerated() {
+
+    // The frames to composite: the decoder puts the default image's frame
+    // first when it is part of the animation (defaultImageIsFrame), so the
+    // frame list is always composited in order.
+    let framesToComposite = anim.frames
+
+    for (frameIndex, frame) in framesToComposite.enumerated() {
         let fc = frame.control
         let w = Int(fc.width), h = Int(fc.height)
         let x0 = Int(fc.xOffset), y0 = Int(fc.yOffset)
-        // The frame's samples are RGBA 8-bit, w*h*4 bytes.
         let frameSamples = frame.samples
-        // Snapshot the canvas region for dispose_op = previous.
+
+        // Snapshot the canvas region for dispose_op = previous (before the
+        // frame is blended).
         var savedRegion: [[UInt8]]? = nil
-        if fc.disposeOp == DisposeOp.previous.rawValue {
+        if fc.disposeOp == DisposeOp.previous.rawValue && frameIndex > 0 {
             savedRegion = (y0..<(y0 + h)).map { y in
                 Array(canvas[y][(x0 * 4)..<((x0 + w) * 4)])
             }
         }
-        // Blend the frame onto the canvas.
+
+        // Render: blend the frame onto the canvas.
         for row in 0..<h {
             for col in 0..<w {
                 let srcIdx = (row * w + col) * 4
@@ -406,28 +461,47 @@ public func compositeAPNG(_ anim: APNGAnimation) -> [DecodedImage] {
                       srcIdx + 3 < frameSamples.count else { continue }
                 let sr = Int(frameSamples[srcIdx]), sg = Int(frameSamples[srcIdx + 1])
                 let sb = Int(frameSamples[srcIdx + 2]), sa = Int(frameSamples[srcIdx + 3])
-                if fc.blendOp == BlendOp.source.rawValue || sa == 255 {
+                if fc.blendOp == BlendOp.source.rawValue {
                     canvas[dstRow][dstCol * 4 + 0] = UInt8(sr)
                     canvas[dstRow][dstCol * 4 + 1] = UInt8(sg)
                     canvas[dstRow][dstCol * 4 + 2] = UInt8(sb)
                     canvas[dstRow][dstCol * 4 + 3] = UInt8(sa)
-                } else if sa > 0 {
-                    // Straight-alpha over: out = src + dst * (1 - srcA).
-                    let invA = 255 - sa
-                    for c in 0..<3 {
-                        let s = [sr, sg, sb][c]
-                        let d = Int(canvas[dstRow][dstCol * 4 + c])
-                        canvas[dstRow][dstCol * 4 + c] = UInt8((s * sa + d * invA) / 255)
+                } else {
+                    // Straight-alpha over (docs/SPEC.md): the output alpha is
+                    // as + ad * (1 - as); each color is
+                    // (Cs * as + Cd * ad * (1 - as)) / ao, zero when ao is zero.
+                    let ad = Int(canvas[dstRow][dstCol * 4 + 3])
+                    let invAs = 255 - sa
+                    let ao = sa + (ad * invAs + 127) / 255  // rounded to nearest
+                    if ao == 0 {
+                        canvas[dstRow][dstCol * 4 + 0] = 0
+                        canvas[dstRow][dstCol * 4 + 1] = 0
+                        canvas[dstRow][dstCol * 4 + 2] = 0
+                        canvas[dstRow][dstCol * 4 + 3] = 0
+                    } else {
+                        for c in 0..<3 {
+                            let cs = [sr, sg, sb][c]
+                            let cd = Int(canvas[dstRow][dstCol * 4 + c])
+                            // (Cs * as + Cd * ad * (1 - as)) / ao, rounded to
+                            // nearest: the numerator is scaled by 255 so the
+                            // integer division rounds.
+                            let num = cs * sa * 255 + cd * ad * invAs
+                            canvas[dstRow][dstCol * 4 + c] = UInt8((num + ao * 127) / (ao * 255))
+                        }
+                        canvas[dstRow][dstCol * 4 + 3] = UInt8(ao)
                     }
-                    let da = Int(canvas[dstRow][dstCol * 4 + 3])
-                    canvas[dstRow][dstCol * 4 + 3] = UInt8((sa * 255 + da * invA) / 255)
                 }
             }
         }
-        // Dispose: restore the region after the frame is displayed. A first
-        // frame with dispose_op previous is treated as background (the APNG
-        // spec: there is no previous frame to restore, so the region is
-        // cleared).
+
+        // Show: record the canvas as it is during this frame's delay, before
+        // the dispose operation runs (M9).
+        canvases.append(DecodedImage(width: width, height: height,
+                                     colorType: 6, bitDepth: 8, interlace: 0, rgba8: canvas))
+
+        // Dispose: after the frame is shown, restore the canvas for the next
+        // frame. A first frame with dispose_op previous is treated as
+        // background (M9).
         switch DisposeOp(rawValue: fc.disposeOp) ?? .none {
         case .none:
             break
@@ -444,12 +518,21 @@ public func compositeAPNG(_ anim: APNGAnimation) -> [DecodedImage] {
                 }
             }
         case .previous:
-            // Dispose previous restores the region to what it was before the
-            // frame. (The APNG spec treats dispose previous on the default
-            // image's own frame — sequence 0 — as background, but that frame
-            // is not a dispose-able animation frame; every animation frame
-            // restores normally.)
-            if let saved = savedRegion {
+            if frameIndex == 0 || savedRegion == nil {
+                // A first frame with dispose_op previous is treated as
+                // background: there is no previous frame to restore (M9).
+                for row in 0..<h {
+                    for col in 0..<w {
+                        let dstRow = y0 + row
+                        let dstCol = x0 + col
+                        guard dstRow < canvas.count, dstCol * 4 + 3 < canvas[dstRow].count else { continue }
+                        canvas[dstRow][dstCol * 4 + 0] = 0
+                        canvas[dstRow][dstCol * 4 + 1] = 0
+                        canvas[dstRow][dstCol * 4 + 2] = 0
+                        canvas[dstRow][dstCol * 4 + 3] = 0
+                    }
+                }
+            } else if let saved = savedRegion {
                 for row in 0..<h {
                     for col in 0..<(w * 4) {
                         let dstRow = y0 + row
@@ -459,8 +542,6 @@ public func compositeAPNG(_ anim: APNGAnimation) -> [DecodedImage] {
                 }
             }
         }
-        canvases.append(DecodedImage(width: anim.defaultImage.width, height: anim.defaultImage.height,
-                                     colorType: 6, bitDepth: 8, interlace: 0, rgba8: canvas))
     }
     return canvases
 }

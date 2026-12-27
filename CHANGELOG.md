@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.1.2
+
+Fixing the APNG compositing a review of 0.1.1 found:
+
+- **Disposal order**: a frame is now rendered, shown for its delay, and only
+  then disposed, so each recorded canvas shows the frame before its dispose
+  operation runs (previously the canvas was recorded after the dispose, so a
+  frame with dispose_op background or previous was never shown).
+- **The starting canvas**: the output buffer starts as fully transparent black
+  at the start of each play. The default image is composited only when an fcTL
+  comes before the first IDAT (then it is the animation's first frame, with its
+  own dispose and blend operations); otherwise it is never drawn.
+- **A first frame with dispose_op previous** is treated as background (there is
+  no previous frame to restore).
+- **Straight-alpha over** now uses the canvas's own alpha: the output alpha is
+  `as + ad * (1 - as)` and each color is
+  `(Cs * as + Cd * ad * (1 - as)) / ao`, rounded to nearest (docs/SPEC.md).
+- **The cases** were rebuilt with three-frame dispose cases (so a dispose is
+  observed by a later frame), missing and repeated sequence numbers as well as
+  out-of-order ones, a default image that is part of the animation and one that
+  is not, and a frame drawn over a partly transparent canvas. The script's
+  compositing is written from the specification, independently of the library.
+
 ## 0.1.1
 
 Closing the four gaps a review of 0.1.0 found:

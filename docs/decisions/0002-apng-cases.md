@@ -43,16 +43,17 @@ be regenerated and reviewed; the expected canvases are computed by the
 script's own Python compositing, not by the Swift library under test.
 
 One rule needed a decision of its own: **dispose_op previous on a frame**.
-The ROADMAP lists "a first frame with `dispose_op` previous (treated as
-background)" as a case to cover. The APNG specification's actual rule is
-that dispose_op previous reverts the frame's region to the canvas as it was
-before the frame was painted — for the first animation frame, that is the
-default image, so the region is restored, not cleared. The "treated as
-background" reading applies to the default image's own frame (sequence 0),
-which is not a dispose-able animation frame. The library and the cases
-follow the specification: dispose_op previous always restores the saved
-region, and the first-frame-dispose-previous case verifies that the first
-animation frame reverts to the default image.
+An earlier reading treated a first frame with dispose_op previous as
+restoring the default image; the M9 review reversed that. The APNG
+specification's rule, as implemented here: the canvas starts as fully
+transparent black at the start of each play; the default image is composited
+only when an fcTL comes before the first IDAT (then it is the animation's
+first frame, with its own dispose and blend operations); a frame is rendered,
+shown for its delay, and only then disposed; and a first frame with
+dispose_op previous is treated as background (there is no previous frame to
+restore, so the region is cleared). The library and the cases follow this,
+and the cases record each canvas as the image shown during that frame's
+delay.
 
 ## Consequences
 

@@ -105,6 +105,11 @@ final class ReadmeExampleTests: XCTestCase {
         ihdr.append(8); ihdr.append(6); ihdr.append(0); ihdr.append(0); ihdr.append(0)
         chunk("IHDR", ihdr)
         chunk("acTL", u32(1) + u32(0))  // one frame, play forever
+        // The default image is the animation's first frame: its fcTL
+        // (sequence 0) comes before the IDAT.
+        let fc0 = u32(0) + u32(width) + u32(height) + u32(0) + u32(0)
+            + [0, 0, 0, 1, 0, 0]
+        chunk("fcTL", fc0)
         let filtered = try buildFilteredRows(samples: defaultSamples, width: Int(width),
                                              height: Int(height), colorType: 6, bitDepth: 8,
                                              interlace: 0, options: EncodeOptions())

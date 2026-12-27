@@ -4,43 +4,71 @@
       "error": "sequence",
       "file": "bad-sequence-order.png"
     },
+    "blend-over-partly-transparent-canvas": {
+      "canvas_height": 4,
+      "canvas_width": 4,
+      "canvases_sha256": [
+        "e8705c0e8c28a354630380258790c992cd2002986a87ba64339662ff2e45ca62",
+        "b707e855d21985bd296536de3d07d8d20c53c70231a4eca08f8dbfdee5ee9a70"
+      ],
+      "file": "blend-over-partly-transparent-canvas.png"
+    },
     "default-image-not-part-of-animation": {
       "canvas_height": 4,
       "canvas_width": 4,
       "canvases_sha256": [
-        "0e942539076b88f1eb7cdd418e88b38698a3ad4cb6ab407da97bf171af41489d"
+        "341f2b880d07c66c6a24e4da88b39763773a2b4f7b98fa7b3070f102caec7cf9"
       ],
       "file": "default-image-not-part-of-animation.png"
     },
-    "dispose-background-blend-source": {
+    "default-image-part-of-animation": {
       "canvas_height": 4,
       "canvas_width": 4,
       "canvases_sha256": [
-        "96db3b6fbba347a12561cced8a7f9d1d6e2ac81ffd9f20752fd35f67eb9d4139"
+        "049d2c75a1b06cc896a363b49175c664b1ba17b5b909fd6ebd9b9e71fa9ad4db",
+        "0e942539076b88f1eb7cdd418e88b38698a3ad4cb6ab407da97bf171af41489d"
       ],
-      "file": "dispose-background-blend-source.png"
+      "file": "default-image-part-of-animation.png"
     },
-    "dispose-none-blend-over": {
+    "dispose-background-three-frames": {
       "canvas_height": 4,
       "canvas_width": 4,
       "canvases_sha256": [
-        "3c6afedb603d70c92f94a55a7d1164a9b7fbe0ab3e69a3f229a5ee78182bf393"
+        "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7",
+        "cffdc959d851c4f3c3648ffb4f561a37f2eb137e708515a67dacf8cc28601fbf",
+        "4099071df5385dcc43eda893352a806e669943e84d4a6beee67e6c8e42d45da1",
+        "638e04ef1c8852050c48a389298e63faadddd347b1514c07701dc6f07620419d"
       ],
-      "file": "dispose-none-blend-over.png"
+      "file": "dispose-background-three-frames.png"
     },
-    "dispose-previous-blend-over": {
+    "dispose-none-three-frames": {
       "canvas_height": 4,
       "canvas_width": 4,
       "canvases_sha256": [
-        "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7"
+        "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7",
+        "cffdc959d851c4f3c3648ffb4f561a37f2eb137e708515a67dacf8cc28601fbf",
+        "52ffc2699486c49f549eedd7ce7dbd3c09fa2eef3c9289b735d8bbf52b4caa33",
+        "44ced21801ac3368d2f93bf4f3990da4a423fe5ee34b938ab12db26074f70ae2"
       ],
-      "file": "dispose-previous-blend-over.png"
+      "file": "dispose-none-three-frames.png"
+    },
+    "dispose-previous-three-frames": {
+      "canvas_height": 4,
+      "canvas_width": 4,
+      "canvases_sha256": [
+        "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7",
+        "cffdc959d851c4f3c3648ffb4f561a37f2eb137e708515a67dacf8cc28601fbf",
+        "58cc7e893da93b5115003cf1ba6fdac46e1b46e6fd97265761232a4445414401",
+        "959600d77433f97c9701ed92998e8c9510e758da94a419106d7a9febbd31b886"
+      ],
+      "file": "dispose-previous-three-frames.png"
     },
     "first-frame-dispose-previous": {
       "canvas_height": 4,
       "canvas_width": 4,
       "canvases_sha256": [
-        "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7"
+        "341f2b880d07c66c6a24e4da88b39763773a2b4f7b98fa7b3070f102caec7cf9",
+        "cbd62e56e4cfa84ef5e337ae03526e17dfa82ce3f8160bace54528538771711a"
       ],
       "file": "first-frame-dispose-previous.png"
     },
@@ -48,9 +76,17 @@
       "error": "frame-count",
       "file": "frame-count-mismatch.png"
     },
+    "missing-sequence": {
+      "error": "sequence",
+      "file": "missing-sequence.png"
+    },
     "region-past-canvas": {
       "error": "region",
       "file": "region-past-canvas.png"
+    },
+    "repeated-sequence": {
+      "error": "sequence",
+      "file": "repeated-sequence.png"
     }
   },
   "decision": "docs/decisions/0002-apng-cases.md",
