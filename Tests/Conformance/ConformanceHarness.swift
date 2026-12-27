@@ -232,6 +232,62 @@ final class ConformanceHarnessTests: XCTestCase {
         print("[conformance] M4: \(reEncoded) images survive the re-encode round trip")
         XCTAssertEqual(reEncoded, 162, "all 162 valid images should survive the re-encode round trip")
     }
+
+    /// M8 step 2: the committed reencode.json records, for every re-encoding
+    /// the release re-encoder wrote (plain and Adam7), the SHA-256 of pypng's
+    /// decoded 16-bit RGBA pixels. Each recorded hash must equal the image's
+    /// hash in expected.json, and the list must name every valid image (the
+    /// plain variant covers all 162; the Adam7 variant covers the images big
+    /// enough for its passes).
+    func testReencodeJson() throws {
+        let fixtures = try Conformance.loadExpected()
+        let text = try Conformance.loadRawText("reencode.json")
+        guard let data = text.data(using: .utf8),
+              let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let files = root["files"] as? [String: [String: Any]] else {
+            throw Conformance.HarnessError.missingResource("reencode.json files")
+        }
+        var plainCount = 0
+        var adam7Count = 0
+        var mismatched: [String] = []
+        for (key, entry) in files {
+            guard let digest = entry["pixels_sha256_16rgba"] as? String else {
+                mismatched.append("\(key): no hash")
+                continue
+            }
+            let parts = key.split(separator: "/", maxSplits: 1)
+            guard parts.count == 2 else { mismatched.append("\(key): bad key"); continue }
+            let variant = String(parts[0])
+            let name = String(parts[1])
+            guard variant == "plain" || variant == "adam7" else {
+                mismatched.append("\(key): bad variant")
+                continue
+            }
+            if variant == "plain" { plainCount += 1 } else { adam7Count += 1 }
+            guard let fixture = fixtures[name],
+                  let want = fixture["pixels_sha256_16rgba"] as? String else {
+                mismatched.append("\(key): no fixture")
+                continue
+            }
+            if digest != want { mismatched.append("\(key): hash mismatch") }
+        }
+        // The plain variant must name every valid image.
+        let validNames = Set(fixtures.filter { !($0.value["corrupt"] as? Bool ?? false) }.keys)
+        var plainNames = Set<String>()
+        for key in files.keys where key.hasPrefix("plain/") {
+            plainNames.insert(String(key.dropFirst("plain/".count)))
+        }
+        let missing = validNames.subtracting(plainNames)
+        if !missing.isEmpty {
+            XCTFail("\(missing.count) valid images are missing from reencode.json's plain variant, e.g. \(missing.prefix(5))")
+        }
+        if !mismatched.isEmpty {
+            XCTFail("\(mismatched.count) re-encode entries mismatch, e.g. \(mismatched.prefix(5))")
+        }
+        print("[conformance] M8: reencode.json: \(plainCount) plain, \(adam7Count) Adam7, 0 mismatches")
+        XCTAssertEqual(plainCount, 162, "the plain variant must cover all 162 valid images")
+        XCTAssertGreaterThan(adam7Count, 0, "the Adam7 variant must cover the big images")
+    }
 }
 
 enum Conformance {

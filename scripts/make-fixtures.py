@@ -40,6 +40,9 @@ except ImportError:
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PNGSUITE = os.path.join(REPO, "Tests", "Conformance", "PngSuite")
 OUT = os.path.join(REPO, "Tests", "Conformance", "expected.json")
+REENCODE_OUT = os.path.join(REPO, "Tests", "Conformance", "reencode.json")
+SCRATCH = os.environ.get("HERMES_SCRATCH", os.path.expanduser("~/.hermes/profiles/geist/cache/scratch"))
+REENCODE_DIR = os.path.join(SCRATCH, "reencode-verify")
 
 CRITICAL = {"IHDR", "PLTE", "IDAT", "IEND", "acTL", "fcTL", "fdAT"}
 
@@ -180,8 +183,58 @@ def parse_chunks(reader):
     return chunks
 
 
+def verify_encoder():
+    """Run the release re-encoder, decode each re-encoding with pypng, and
+    record the SHA-256 of pypng's decoded 16-bit RGBA pixels in
+    reencode.json (ROADMAP M8 step 2)."""
+    import subprocess
+    # Build the re-encoder in release mode.
+    build = subprocess.run(["swift", "build", "-c", "release", "--product", "png-reencode"],
+                           cwd=REPO, capture_output=True)
+    if build.returncode != 0:
+        sys.exit("failed to build png-reencode:\n" + build.stderr.decode())
+    driver = os.path.join(REPO, ".build", "release", "png-reencode")
+    if not os.path.exists(driver):
+        sys.exit("png-reencode binary not found at " + driver)
+    # Run it over the PngSuite into the scratch folder.
+    run = subprocess.run([driver, PNGSUITE, REENCODE_DIR], cwd=REPO, capture_output=True)
+    if run.returncode != 0:
+        sys.exit("png-reencode failed:\n" + run.stderr.decode())
+    # Decode each re-encoding with pypng and hash its 16-bit RGBA pixels.
+    entries = {}
+    for variant in ("plain", "adam7"):
+        vdir = os.path.join(REENCODE_DIR, variant)
+        if not os.path.isdir(vdir):
+            continue
+        for name in sorted(os.listdir(vdir)):
+            if not name.endswith(".png"):
+                continue
+            path = os.path.join(vdir, name)
+            reader = png.Reader(filename=path)
+            width, height, rows, info = reader.read()
+            rows = list(rows)
+            rgba = rgba8_rows(reader, path, width, height, info)
+            digest = pixels_hash_16_rgba(width, height, rgba)
+            key = "%s/%s" % (variant, name)
+            entries[key] = {"width": width, "height": height,
+                            "pixels_sha256_16rgba": digest}
+    doc = {
+        "generated_by": "scripts/make-fixtures.py --verify-encoder",
+        "pypng_version": getattr(png, "__version__", "unknown"),
+        "reencoder": "swift build -c release --product png-reencode",
+        "files": entries,
+    }
+    text = json.dumps(doc, indent=2, sort_keys=True) + "\n"
+    with open(REENCODE_OUT, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    print("wrote %s: %d re-encodings verified by pypng" % (REENCODE_OUT, len(entries)))
+
+
 def main():
     check = "--check" in sys.argv
+    if "--verify-encoder" in sys.argv:
+        verify_encoder()
+        return
     files = sorted(f for f in os.listdir(PNGSUITE) if f.endswith(".png"))
     fixtures = {}
     for name in files:

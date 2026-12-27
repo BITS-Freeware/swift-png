@@ -12,6 +12,7 @@ let package = Package(
     products: [
         .library(name: "PNG", targets: ["PNG"]),
         .executable(name: "png-fuzz", targets: ["png-fuzz"]),
+        .executable(name: "png-reencode", targets: ["png-reencode"]),
     ],
     dependencies: [
         // The zlib stream implementation (ROADMAP: one dependency, pinned).
@@ -29,6 +30,11 @@ let package = Package(
             dependencies: ["PNG"],
             path: "Sources/png-fuzz"
         ),
+        .executableTarget(
+            name: "png-reencode",
+            dependencies: ["PNG"],
+            path: "Sources/png-reencode"
+        ),
         .testTarget(
             name: "PNGTests",
             dependencies: ["PNG"],
@@ -42,6 +48,7 @@ let package = Package(
                 .copy("PngSuite"),
                 .copy("expected.json"),
                 .copy("expected-failures.txt"),
+                .copy("reencode.json"),
                 .copy("SOURCE.md"),
             ]
         ),
